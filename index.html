@@ -476,8 +476,9 @@ const tick=()=>{const left=Math.max(0,end-Date.now()),on=left>0;
   if(on!==sale){sale=on;setPrice(on);$('cd').classList.toggle('end',!on);if(!on){$('cdLbl').textContent='Giá ưu đãi đã kết thúc';}}
   $('cdM').textContent=String(Math.floor(left/60000)).padStart(2,'0');$('cdS').textContent=String(Math.floor(left/1000)%60).padStart(2,'0');
   if(!on)clearInterval(timer)};
-const timer=setInterval(tick,1000);
-tick();
+const COUNTDOWN=false; // đặt true để bật lại đồng hồ đếm ngược ưu đãi
+let timer;
+if(COUNTDOWN){timer=setInterval(tick,1000);tick()}else{$('cd').hidden=true;setPrice(true)}
 }
 </script>
 </body>
