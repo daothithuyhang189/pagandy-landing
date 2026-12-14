@@ -142,7 +142,7 @@ fbq('track', 'PageView');
 
 <section>
   <div class="pr"><span class="off" id="pOff"></span><span class="now"><b id="pNow"></b>₫</span><span class="old" id="pOld"></span></div>
-  <h1>Mặt khóa thắt lưng nam hình cá sấu T01, mặt da bò dập vân, khóa tỳ tự động</h1>
+  <h1>Mặt khóa thắt lưng nam hình cá sấu T01, mặt da bò dập vân, khóa tỳ tự động, bản 3,5cm và 4cm</h1>
   <div class="meta">Đã bán 450+ trên sàn</div>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
     <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 cái</span></div></div>
@@ -154,10 +154,10 @@ fbq('track', 'PageView');
 </section>
 
 <section>
-  <h2>Chọn màu <small id="pickedName"></small></h2>
-  <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn màu. Muốn lấy cả 2 màu thì bấm + ở từng màu.</p>
+  <h2>Chọn mẫu <small id="pickedName"></small></h2>
+  <div class="warn" style="margin:0 0 12px"><b>⚠️ Đo bản dây trước khi mua</b><br>Lấy thước đo <b>chiều rộng dây lưng</b> anh/chị đang dùng:<br>• Dây <b>dưới 3,5 cm</b> (khoảng 3,3 cm) → chọn <b>bản 3,5cm</b><br>• Dây <b>trên 3,5 cm đến 3,8 cm</b> → chọn <b>bản 4cm</b></div>
+  <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn mẫu. Muốn lấy nhiều mẫu thì bấm + ở từng mẫu.</p>
   <div class="grid" id="grid"></div>
-  <div class="warn"><b>Lưu ý cỡ dây:</b> lòng trong mặt khóa rộng 3,5 cm, vừa dây lưng bản <b>dưới 3,5 cm</b> (khoảng 3,3 cm). Anh/chị đo bản dây trước khi đặt nhé.</div>
 </section>
 
 <section>
@@ -168,7 +168,7 @@ fbq('track', 'PageView');
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <div class="grow">Bảo hành mặt khóa <b>15 ngày</b></div></div>
   <button class="ln" id="openPick"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
-    <div class="grow">Đặt hàng: chọn màu, số lượng, nhập địa chỉ</div><span class="chev">›</span></button>
+    <div class="grow">Đặt hàng: chọn mẫu, số lượng, nhập địa chỉ</div><span class="chev">›</span></button>
 </section>
 
 <section class="desc">
@@ -177,8 +177,8 @@ fbq('track', 'PageView');
     <li>Mặt khóa dán da bò dập vân, gắn hình cá sấu mạ vàng</li>
     <li>Khung hợp kim mạ vàng hồng, không lo han gỉ</li>
     <li>Khóa tỳ tự động, cài và tháo nhanh</li>
-    <li>Lòng trong rộng 3,5 cm, vừa dây lưng bản dưới 3,5 cm</li>
-    <li>Màu đen hoặc màu bò, hợp đi làm, đi tiệc</li>
+    <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản dưới 3,5 cm (khoảng 3,3 cm). Có màu đen, màu bò</li>
+    <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. Màu bò</li>
   </ul>
 </section>
 </main>
@@ -196,7 +196,7 @@ fbq('track', 'PageView');
     <button class="x" id="close" aria-label="Đóng">×</button>
   </div>
   <form id="form" novalidate>
-    <div class="blk"><h3>Sản phẩm</h3><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
+    <div class="blk"><h3>Sản phẩm</h3><div class="warn" style="margin:0 0 8px">Nhớ đo bản dây: dưới 3,5cm chọn bản 3,5cm · từ 3,5 đến 3,8cm chọn bản 4cm</div><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
     <div class="blk" style="border:0">
       <h3>Thông tin nhận hàng</h3>
       <label for="name">Họ và tên</label>
@@ -234,12 +234,12 @@ fbq('track', 'PageView');
 const P={each:85000,old:99000,ship:20000,free:2};
 const PAGE='T01';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
-const IT=[{n:'Mặt khóa cá sấu T01, màu đen',s:'Màu đen',sku:'T01.1',img:'img/t01_den.jpg'},{n:'Mặt khóa cá sấu T01, màu bò',s:'Màu bò',sku:'T01.3',img:'img/t01_bo.jpg'}];
-const GAL=[['img/t01_hero.jpg','Mặt khóa cá sấu T01, các màu'],['img/t01_den.jpg','Màu đen'],['img/t01_bo.jpg','Màu bò'],['img/t01_3mau.jpg','Các màu mặt khóa T01'],['img/t01_matsau.jpg','Mặt trước và mặt sau, khóa tỳ tự động']];
+const IT=[{n:'Mặt khóa cá sấu T01, màu đen, bản 3,5cm',s:'Màu đen · bản 3,5cm',sku:'T01.1',img:'img/t01_den.jpg'},{n:'Mặt khóa cá sấu T01, màu bò, bản 3,5cm',s:'Màu bò · bản 3,5cm',sku:'T01.3',img:'img/t01_bo.jpg'},{n:'Mặt khóa cá sấu T01, màu bò, bản 4cm',s:'Màu bò · bản 4cm',sku:'T01.4F.3',img:'img/t01_bo4.jpg'}];
+const GAL=[['img/t01_hero.jpg','Mặt khóa cá sấu T01, các màu'],['img/t01_den.jpg','Màu đen, bản 3,5cm'],['img/t01_bo.jpg','Màu bò, bản 3,5cm'],['img/t01_bo4.jpg','Màu bò, bản 4cm'],['img/t01_3mau.jpg','Các màu mặt khóa T01'],['img/t01_matsau.jpg','Mặt trước và mặt sau, khóa tỳ tự động']];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
-const st={q:[1,0],i:0};
+const st={q:[1,0,0],i:0};
 $('pNow').textContent=P.each.toLocaleString('vi-VN');
 if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
 
@@ -254,7 +254,7 @@ let pauseUntil=0;const hold=()=>{pauseUntil=Date.now()+8000};
 $('prev').onclick=()=>{hold();go(st.i-1)};$('next').onclick=()=>{hold();go(st.i+1)};
 setInterval(()=>{if(document.hidden||Date.now()<pauseUntil||$('sheet').classList.contains('on'))return;go(st.i+1)},3000);
 
-const count=()=>st.q[0]+st.q[1];
+const count=()=>st.q.reduce((a,b)=>a+b,0);
 const calc=()=>{const n=count(),sub=n*P.each,ship=n>=P.free||!n?0:P.ship;return{n,sub,ship,tot:sub+ship}};
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
@@ -266,19 +266,19 @@ const render=()=>{
   $('hint').textContent=c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Thêm 1 cái nữa để được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
   $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
-  $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn màu';
+  $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn mẫu';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=[0,0];st.q[i]=n;go(i+1);render();return}
-  const s=e.target.closest('[data-set]');if(s){const n=+s.dataset.set,k=Math.max(0,st.q.findIndex(q=>q>0));st.q=[0,0];st.q[k]=n;render()}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=[0,0,0];st.q[i]=n;go(i+1);render();return}
+  const s=e.target.closest('[data-set]');if(s){const n=+s.dataset.set,k=Math.max(0,st.q.findIndex(q=>q>0));st.q=[0,0,0];st.q[k]=n;render()}
 });
 render();
 
 const sheet=$('sheet'),dim=$('dim');
-const open=()=>{if(!count())st.q=[1,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
+const open=()=>{if(!count())st.q=[1,0,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=open;$('openPick').onclick=open;
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;
