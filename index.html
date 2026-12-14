@@ -183,6 +183,20 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--hot)}
 .done pre{text-align:left;background:var(--bg);border-radius:8px;padding:12px;white-space:pre-wrap;font:14px/1.6 inherit;font-family:inherit}
 .note{font-size:13px;color:var(--mute)}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1675002030972870');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1675002030972870&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <main>
@@ -412,7 +426,7 @@ document.addEventListener('click',e=>{
 });
 
 const sheet=$('sheet'),dim=$('dim');
-const open=m=>{mode=m||'face';if(mode==='bo'){st.q=[0,0,0,0,0,0];st.q[bs.m]=1;st.q[bs.k]=1}else if(belts()>0)st.q=[1,0,0,0,0,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden'};
+const open=m=>{mode=m||'face';if(mode==='bo'){st.q=[0,0,0,0,0,0];st.q[bs.m]=1;st.q[bs.k]=1}else if(belts()>0)st.q=[1,0,0,0,0,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:mode==='bo'?'ca-bo':'mat-khoa'})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=()=>open(view);$('cartBtn').onclick=()=>open(view);$('openPick').onclick=()=>open('face');const bs={m:0,k:4};
 const bRender=()=>{
@@ -429,7 +443,7 @@ const cur2=()=>Math.round(t2.scrollLeft/t2.clientWidth);
 t2.addEventListener('scroll',()=>{$('count2').textContent=(cur2()+1)+'/'+t2.children.length},{passive:true});
 $('prev2').onclick=()=>g2(cur2()-1);$('next2').onclick=()=>g2(cur2()+1);
 $('tImgF').src=IMG.v[0];$('tImgB').src=IMG.bt[0];
-const showView=()=>{view=location.hash==='#ca-bo'?'bo':'face';$('p1').hidden=view==='bo';$('p2').hidden=view!=='bo';
+const showView=()=>{view=location.hash==='#ca-bo'?'bo':'face';try{fbq('track','ViewContent',{content_name:view==='bo'?'ca-bo':'mat-khoa',currency:'VND'})}catch(e){}$('p1').hidden=view==='bo';$('p2').hidden=view!=='bo';
   $('buySub').textContent=view==='bo'?'Cả bộ · 199.000₫':'1 sản phẩm · ship 20.000₫';$('buyBtn').firstChild.textContent=view==='bo'?'Mua cả bộ':'Mua ngay';window.scrollTo({top:0})};
 $('goBo').onclick=()=>{location.hash='ca-bo'};$('backP1').onclick=()=>{location.hash='mat-khoa'};
 window.addEventListener('hashchange',showView);
@@ -463,7 +477,7 @@ $('form').addEventListener('submit',e=>{
   let items2=items;
   const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:$('addr').value.trim(),note,items:items2,lines,sub:c.sub,disc:c.disc,ship:c.ship,tot:c.tot,page:mode==='bo'?'ca-bo':'mat-khoa'});
   fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
-    .then(()=>{btn.disabled=false;btn.textContent='Đặt hàng';fin()})
+    .then(()=>{btn.disabled=false;btn.textContent='Đặt hàng';try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:lines.reduce((a,l)=>a+l.qty,0)})}catch(e){}fin()})
     .catch(()=>{btn.disabled=false;btn.textContent='Đặt hàng';$('eItems').textContent='Chưa gửi được đơn, anh/chị kiểm tra mạng và bấm Đặt hàng lại nhé';sheet.scrollTop=0});
 });
 
