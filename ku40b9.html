@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thắt lưng nam da bò sáp, đầu khóa kim đồng nguyên chất KU40 | Pagandy Leather</title>
-<meta name="description" content="Thắt lưng nam da bò sáp nguyên miếng, đầu khóa kim đồng nguyên chất KU40. Màu đen, nâu, bò. Mua 2 miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta name="description" content="Thắt lưng nam da bò sáp nguyên miếng, đầu khóa kim đồng nguyên chất KU40. Màu đen, nâu, bò. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="Thắt lưng nam da bò sáp, đầu khóa kim đồng nguyên chất KU40">
-<meta property="og:description" content="Da bò sáp nguyên miếng, khóa kim đồng nguyên chất. Mua 2 miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta property="og:description" content="Da bò sáp nguyên miếng, khóa kim đồng nguyên chất. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:image" content="img/ku40_hero.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
@@ -147,7 +147,7 @@ fbq('track', 'PageView');
   <h1>Thắt lưng nam da bò sáp nguyên miếng, đầu khóa kim đồng nguyên chất KU40, bản 3,5cm</h1>
   <div class="meta">Màu đen, nâu, bò · Thanh toán khi nhận hàng</div>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 cái</span></div></div>
+    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">cho mọi đơn</span></div></div>
 </section>
 
 <section>
@@ -163,7 +163,7 @@ fbq('track', 'PageView');
 
 <section>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 cái</span><div class="mute">Mua 1 cái phí ship 20.000₫. Giao 3–5 ngày</div></div></div>
+    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">cho mọi đơn</span><div class="mute">Giao 3–5 ngày</div></div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
     <div class="grow">Được xem hàng khi nhận · Thanh toán khi nhận hàng (COD)</div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -187,7 +187,7 @@ fbq('track', 'PageView');
 
 <nav class="bar">
   <button class="ic" id="topBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></svg>Cửa hàng</button>
-  <button class="buy" id="buyBtn">Mua ngay<small id="buySub">1 sản phẩm · ship 20.000₫</small></button>
+  <button class="buy" id="buyBtn">Mua ngay<small id="buySub">1 sản phẩm · Miễn phí vận chuyển</small></button>
 </nav>
 
 <div class="dim" id="dim"></div>
@@ -233,7 +233,7 @@ fbq('track', 'PageView');
 <script>
 {
 // ===== Cài đặt trang (sửa giá ở đây) =====
-const P={each:229000,old:350000,ship:20000,free:2};
+const P={each:229000,old:350000,ship:0,free:1};
 const PAGE='KU40.B9';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 const IT=[
@@ -268,7 +268,7 @@ const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" a
 const render=()=>{
   const c=calc();
   const k0=Math.max(0,st.q.findIndex(q=>q>0));
-  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${c.n===n}"><b>Mua ${n} cái</b><span class="pp">${vnd(n*IT[k0].p)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
+  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${c.n===n}"><b>Mua ${n} cái</b><span class="pp">${vnd(n*IT[k0].p)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'Miễn phí vận chuyển'}</div></button>`}).join('');
   $('grid').innerHTML=GROUPS.map(([g,t])=>(t?`<div class="gh">${t}</div>`:'')+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)}</span></div></button>${stp(i)}</div>`).join('')).join('');
   $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)}</span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' cái':'';
