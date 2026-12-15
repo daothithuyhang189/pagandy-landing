@@ -475,6 +475,7 @@ $('form').addEventListener('submit',e=>{
   const btn=$('form').querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi đơn...';
   let lines=IT.map((it,i)=>st.q[i]?{sku:SKU[i],qty:st.q[i]}:null).filter(Boolean);
   let items2=items;
+  if(mode==='bo'){const sk=SKU[bs.m]+'.'+SKU[bs.k];lines=[{sku:sk,qty:1}];items2=sk+' x1'}
   const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:$('addr').value.trim(),note,items:items2,lines,sub:c.sub,disc:c.disc,ship:c.ship,tot:c.tot,page:mode==='bo'?'ca-bo':'mat-khoa'});
   fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
     .then(()=>{btn.disabled=false;btn.textContent='Đặt hàng';try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:lines.reduce((a,l)=>a+l.qty,0)})}catch(e){}fin()})
