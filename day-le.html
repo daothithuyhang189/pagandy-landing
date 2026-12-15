@@ -151,11 +151,6 @@ fbq('track', 'PageView');
 </section>
 
 <section>
-  <h2>Chọn số lượng</h2>
-  <div class="sets" id="sets"></div>
-</section>
-
-<section>
   <h2>Chọn mẫu <small id="pickedName"></small></h2>
   <div class="warn" style="margin:0 0 12px"><b>⚠️ Lưu ý trước khi mua</b><br>• Đây là <b>dây lẻ, KHÔNG KÈM MẶT KHÓA</b><br>• Dây rộng <b>3,5 cm</b>, dùng cho <b>mặt khóa lăn tự động bản 3,6cm</b>. Anh/chị đo lòng trong mặt khóa đang dùng xem có vừa không<br>• Dây dài <b>1m10 đến 1m30</b>, cắt ngắn cho vừa vòng bụng</div>
   <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn mẫu. Muốn lấy nhiều mẫu thì bấm + ở từng mẫu.</p>
@@ -275,9 +270,7 @@ const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
   const c=calc();
-  const k0=Math.max(0,st.q.findIndex(q=>q>0));
-  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${c.n===n}"><b>Mua ${n} dây</b><span class="pp">${vnd(n*IT[k0].p)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
-  $('grid').innerHTML=GROUPS.map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
+    $('grid').innerHTML=GROUPS.map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
   $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' dây':'';
   $('hint').textContent=c.n?'Đơn được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
@@ -290,7 +283,7 @@ const render=()=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
   const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=Z();st.q[i]=n;go(i+1);render();return}
-  const s=e.target.closest('[data-set]');if(s){const n=+s.dataset.set,k=Math.max(0,st.q.findIndex(q=>q>0));st.q=Z();st.q[k]=n;render()}
+  
 });
 render();
 
