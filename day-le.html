@@ -147,7 +147,7 @@ fbq('track', 'PageView');
   <h1>Dây lưng nam da trâu nguyên miếng không kèm mặt khóa, bản 3,5cm, dài 1m10 đến 1m30, dùng cho mặt khóa lăn tự động B4, B1, B8</h1>
   <div class="meta">Đã bán 250+ trên sàn</div>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 dây</span></div></div>
+    <div class="grow">Phí vận chuyển <b>20.000₫</b>/đơn · Thanh toán khi nhận hàng</div></div>
 </section>
 
 <section>
@@ -164,7 +164,7 @@ fbq('track', 'PageView');
 
 <section>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 dây</span><div class="mute">Mua 1 dây phí ship 20.000₫. Giao 3–5 ngày</div></div></div>
+    <div class="grow">Phí vận chuyển 20.000₫ mỗi đơn<div class="mute">Giao 3–5 ngày</div></div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
     <div class="grow">Được xem hàng khi nhận · Thanh toán khi nhận hàng (COD)</div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -235,7 +235,7 @@ fbq('track', 'PageView');
 <script>
 {
 // ===== Cài đặt trang (sửa giá ở đây) =====
-const P={each:119000,old:125000,ship:20000,free:2};
+const P={each:119000,old:125000,ship:20000,free:Infinity}; // dây lẻ: luôn tính ship 20k/đơn
 const PAGE='B4-B1-B8';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 // g: dòng dây; p: giá sau giảm; o: giá gốc (gạch)
@@ -280,7 +280,7 @@ const render=()=>{
   $('grid').innerHTML=GROUPS.map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
   $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' dây':'';
-  $('hint').textContent=c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Thêm 1 dây nữa để được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
+  $('hint').textContent=c.n?'Phí vận chuyển 20.000₫ mỗi đơn':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
   $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
   $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn mẫu';
