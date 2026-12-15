@@ -180,7 +180,7 @@ fbq('track', 'PageView');
     <li>Khung hợp kim mạ vàng hồng, không lo han gỉ</li>
     <li>Khóa tỳ tự động, cài và tháo nhanh</li>
     <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản dưới 3,5 cm (khoảng 3,3 cm). T01: đen, bò · T05, T06: đen, nâu, bò. Giá 85.000₫</li>
-    <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. T01: bò (130.000₫) · T05: đen, nâu (120.000₫), bò (130.000₫)</li>
+    <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. Mẫu T05: đen, nâu, bò. Giá 100.000₫</li>
   </ul>
 </section>
 </main>
@@ -246,10 +246,9 @@ const IT=[
  {g:'3,5',m:'T06',c:'đen',sku:'T06.1',p:85000,img:'img/t06_1.jpg'},
  {g:'3,5',m:'T06',c:'nâu',sku:'T06.2',p:85000,img:'img/t06_2.jpg'},
  {g:'3,5',m:'T06',c:'bò',sku:'T06.3',p:85000,img:'img/t06_3.jpg'},
- {g:'4',m:'T01',c:'bò',sku:'T01.4F.3',p:130000,img:'img/t01_bo4.jpg'},
- {g:'4',m:'T05',c:'đen',sku:'T054F.DE',p:120000,img:'img/t054f_de.jpg'},
- {g:'4',m:'T05',c:'nâu',sku:'T054F.NA',p:120000,img:'img/t054f_na.jpg'},
- {g:'4',m:'T05',c:'bò',sku:'T054F.BO',p:130000,img:'img/t054f_bo.jpg'}
+ {g:'4',m:'T05',c:'đen',sku:'T054F.DE',p:100000,img:'img/t054f_de.jpg'},
+ {g:'4',m:'T05',c:'nâu',sku:'T054F.NA',p:100000,img:'img/t054f_na.jpg'},
+ {g:'4',m:'T05',c:'bò',sku:'T054F.BO',p:100000,img:'img/t054f_bo.jpg'}
 ].map(it=>({...it,s:it.m+' · màu '+it.c,n:'Mặt khóa '+it.m+', màu '+it.c+', bản '+it.g+'cm'}));
 const GROUPS=[['3,5','Bản 3,5cm · cho dây dưới 3,5 cm'],['4','Bản 4cm · cho dây trên 3,5 đến 3,8 cm']];
 const GAL=[['img/t01_hero.jpg','Mặt khóa cá sấu T01, các màu'],...IT.map(it=>[it.img,it.n]),['img/t01_matsau.jpg','Mặt trước và mặt sau, khóa tỳ tự động']];
