@@ -231,21 +231,21 @@ fbq('track', 'PageView');
 const P={each:75000,old:0,ship:0,free:1}; // mọi đơn miễn ship
 const PAGE='L083CA10M';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
-// Mã SKU TẠM (chị chưa chốt mã Sapo): L083CA10M.<bộ>.D = dây đen, .N = dây nâu, .2 = cả bộ
+// SKU kiểu chị chốt: L083C.<khóa>.A10M.DE (đen) / .NA (nâu). Cả bộ = 2 SKU nối bằng dấu +
 const BO=[
- {k:1,d:'AA Fashion',n:'PG'},
- {k:2,d:'PG',n:'GK'},
- {k:3,d:'Z',n:'AA Fashion'},
- {k:4,d:'GK',n:'Z'}
+ {k:1,d:'AA Fashion',n:'PG',dc:'AA',nc:'PG'},
+ {k:2,d:'PG',n:'GK',dc:'PG',nc:'GK'},
+ {k:3,d:'Z',n:'AA Fashion',dc:'Z',nc:'AA'},
+ {k:4,d:'GK',n:'Z',dc:'GK',nc:'Z'}
 ];
 const IT=[];
 const SINGLES=[];
 BO.forEach(b=>{
- SINGLES.push({c:'đen',kh:b.d,sku:'L083CA10M.'+b.k+'.D',img:'img/bo2_b'+b.k+'_den.jpg'});
- SINGLES.push({c:'nâu',kh:b.n,sku:'L083CA10M.'+b.k+'.N',img:'img/bo2_b'+b.k+'_nau.jpg'});
+ SINGLES.push({c:'đen',kh:b.d,sku:'L083C.'+b.dc+'.A10M.DE',img:'img/bo2_b'+b.k+'_den.jpg'});
+ SINGLES.push({c:'nâu',kh:b.n,sku:'L083C.'+b.nc+'.A10M.NA',img:'img/bo2_b'+b.k+'_nau.jpg'});
 });
 SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:75000,img:x.img,s:'Mặt khóa '+x.kh+' + dây '+x.c,n:'Mặt khóa '+x.kh+' + dây '+x.c}));
-BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
+BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083C.'+b.dc+'.A10M.DE+L083C.'+b.nc+'.A10M.NA',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
 const GROUPS=[['le','Mua lẻ 1 dây · 75.000₫'],['bo','Mua cả bộ 2 dây đen + nâu · 110.000₫']];
 const GAL=[...SINGLES.map(x=>[x.img,'Mặt khóa '+x.kh+' + dây '+x.c]),...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k])];
 // ==========================================
