@@ -229,9 +229,9 @@ fbq('track', 'PageView');
 {
 // ===== Cài đặt trang (sửa giá ở đây) =====
 const P={each:75000,old:0,ship:0,free:1}; // mọi đơn miễn ship
-const PAGE='XDL-BO2DAY';
+const PAGE='L083CA10M';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
-// Mã SKU TẠM (chị chưa chốt mã Sapo): XDL.<bộ>.D = dây đen, .N = dây nâu, .2 = cả bộ
+// Mã SKU TẠM (chị chưa chốt mã Sapo): L083CA10M.<bộ>.D = dây đen, .N = dây nâu, .2 = cả bộ
 const BO=[
  {k:1,d:'AA Fashion',n:'PG'},
  {k:2,d:'PG',n:'GK'},
@@ -240,9 +240,9 @@ const BO=[
 ];
 const IT=[];
 BO.forEach(b=>{
- IT.push({g:b.k,sku:'XDL.'+b.k+'.D',p:75000,img:'img/bo2_b'+b.k+'_den.jpg',s:'Dây đen (khóa '+b.d+')',n:'Bộ '+b.k+': dây đen, khóa '+b.d});
- IT.push({g:b.k,sku:'XDL.'+b.k+'.N',p:75000,img:'img/bo2_b'+b.k+'_nau.jpg',s:'Dây nâu (khóa '+b.n+')',n:'Bộ '+b.k+': dây nâu, khóa '+b.n});
- IT.push({g:b.k,sku:'XDL.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ 2 dây đen + nâu',n:'Bộ '+b.k+': cả bộ 2 dây (đen + nâu)'});
+ IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.D',p:75000,img:'img/bo2_b'+b.k+'_den.jpg',s:'Dây đen (khóa '+b.d+')',n:'Bộ '+b.k+': dây đen, khóa '+b.d});
+ IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.N',p:75000,img:'img/bo2_b'+b.k+'_nau.jpg',s:'Dây nâu (khóa '+b.n+')',n:'Bộ '+b.k+': dây nâu, khóa '+b.n});
+ IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ 2 dây đen + nâu',n:'Bộ '+b.k+': cả bộ 2 dây (đen + nâu)'});
 });
 const GROUPS=BO.map(b=>[b.k,'Bộ '+b.k+' · khóa '+b.d+' và khóa '+b.n]);
 const GAL=BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k+': dây đen và dây nâu']);
