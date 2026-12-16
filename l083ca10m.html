@@ -138,7 +138,7 @@ fbq('track', 'PageView');
   <div class="track" id="track"></div>
   <button class="nav prev" id="prev" aria-label="Ảnh trước">‹</button>
   <button class="nav next" id="next" aria-label="Ảnh sau">›</button>
-  <span class="count" id="count">1/4</span>
+  <span class="count" id="count">1/12</span>
   <div class="dots" id="dots"></div>
 </div>
 
@@ -239,13 +239,15 @@ const BO=[
  {k:4,d:'GK',n:'Z'}
 ];
 const IT=[];
+const SINGLES=[];
 BO.forEach(b=>{
- IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.D',p:75000,img:'img/bo2_b'+b.k+'_den.jpg',s:'Dây đen (khóa '+b.d+')',n:'Bộ '+b.k+': dây đen, khóa '+b.d});
- IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.N',p:75000,img:'img/bo2_b'+b.k+'_nau.jpg',s:'Dây nâu (khóa '+b.n+')',n:'Bộ '+b.k+': dây nâu, khóa '+b.n});
- IT.push({g:b.k,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ 2 dây đen + nâu',n:'Bộ '+b.k+': cả bộ 2 dây (đen + nâu)'});
+ SINGLES.push({c:'đen',kh:b.d,sku:'L083CA10M.'+b.k+'.D',img:'img/bo2_b'+b.k+'_den.jpg'});
+ SINGLES.push({c:'nâu',kh:b.n,sku:'L083CA10M.'+b.k+'.N',img:'img/bo2_b'+b.k+'_nau.jpg'});
 });
-const GROUPS=BO.map(b=>[b.k,'Bộ '+b.k+' · khóa '+b.d+' và khóa '+b.n]);
-const GAL=BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k+': dây đen và dây nâu']);
+SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:75000,img:x.img,s:'Dây '+x.c+' · khóa '+x.kh,n:'Dây '+x.c+', khóa '+x.kh}));
+BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ: khóa '+b.d+' + '+b.n,n:'Cả bộ 2 dây (đen khóa '+b.d+' + nâu khóa '+b.n+')'}));
+const GROUPS=[['le','Mua lẻ 1 dây · 75.000₫'],['bo','Mua cả bộ 2 dây đen + nâu · 110.000₫']];
+const GAL=[...SINGLES.map(x=>[x.img,'Dây '+x.c+', khóa '+x.kh]),...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Cả bộ 2 dây, khóa '+b.d+' và '+b.n])];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
@@ -281,7 +283,7 @@ const render=()=>{
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=Z();st.q[i]=n;go(IT[i].g-1);render();return}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=Z();st.q[i]=n;go(IT[i].gi);render();return}
   
 });
 render();
