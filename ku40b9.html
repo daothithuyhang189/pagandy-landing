@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thắt lưng nam da bò sáp, đầu khóa kim đồng nguyên chất KU40 | Pagandy Leather</title>
-<meta name="description" content="Thắt lưng nam da bò sáp nguyên miếng, đầu khóa kim đồng nguyên chất KU40. Màu đen, nâu, bò. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
-<meta property="og:title" content="Thắt lưng nam da bò sáp, đầu khóa kim đồng nguyên chất KU40">
-<meta property="og:description" content="Da bò sáp nguyên miếng, khóa kim đồng nguyên chất. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<title>Thắt lưng nam da bò sáp, da trâu, đầu khóa kim đồng nguyên chất KU40 | Pagandy Leather</title>
+<meta name="description" content="Thắt lưng nam da bò sáp KU40.B9 và da trâu KU40.B8, đầu khóa kim đồng nguyên chất. Màu đen, nâu, bò. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta property="og:title" content="Thắt lưng nam da bò sáp, da trâu, đầu khóa kim đồng nguyên chất KU40">
+<meta property="og:description" content="Da bò sáp hoặc da trâu nguyên miếng, khóa kim đồng nguyên chất. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:image" content="img/ku40_hero.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
@@ -144,8 +144,8 @@ fbq('track', 'PageView');
 
 <section>
   <div class="pr"><span class="off" id="pOff"></span><span class="now"><b id="pNow"></b>₫</span><span class="old" id="pOld"></span></div>
-  <h1>Thắt lưng nam da bò sáp nguyên miếng, đầu khóa kim đồng nguyên chất KU40, bản 3,7cm</h1>
-  <div class="meta">Màu đen, nâu, bò · Thanh toán khi nhận hàng</div>
+  <h1>Thắt lưng nam da thật nguyên miếng, đầu khóa kim đồng nguyên chất KU40, bản 3,7cm</h1>
+  <div class="meta">Chọn loại da bò sáp hoặc da trâu · Thanh toán khi nhận hàng</div>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
     <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">cho mọi đơn</span></div></div>
 </section>
@@ -170,11 +170,12 @@ fbq('track', 'PageView');
 <section class="desc">
   <h2>Mô tả sản phẩm</h2>
   <ul>
-    <li>Dây da bò sáp nguyên miếng, dày dặn, cạnh dây được xử lý kỹ</li>
+    <li><b>KU40.B9:</b> dây da bò sáp nguyên miếng, 3 màu đen, nâu, bò</li>
+    <li><b>KU40.B8:</b> dây da trâu nguyên miếng, 2 màu đen, nâu</li>
+    <li>Dây dày dặn, cạnh dây được xử lý kỹ</li>
     <li>Đầu khóa kim bằng đồng nguyên chất, màu vàng đồng, không lo han gỉ</li>
     <li>Bản dây 3,7cm, dễ phối với quần âu, quần jean, quần kaki</li>
     <li>Dây dài 110–130 cm</li>
-    <li>3 màu: đen, nâu, bò</li>
     <li>Hợp đi làm, đi họp, đi tiệc hay đi chơi</li>
   </ul>
 </section>
@@ -232,19 +233,21 @@ const P={each:290000,old:350000,ship:0,free:1};
 const PAGE='KU40.B9';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 const IT=[
- {g:'1',c:'đen',sku:'KU40.1.B9.DE',p:290000,img:'img/ku40_de.jpg'},
- {g:'1',c:'nâu',sku:'KU40.1.B9.NA',p:290000,img:'img/ku40_na.jpg'},
- {g:'1',c:'bò',sku:'KU40.1.B9.BO',p:290000,img:'img/ku40_bo.jpg'}
-].map(it=>({...it,s:'Màu '+it.c,n:'Thắt lưng da bò sáp KU40, màu '+it.c}));
-const GROUPS=[['1','']];
-const GAL=[['img/ku40_hero.jpg','Thắt lưng da bò sáp khóa kim đồng KU40'],['img/ku40_3mau.jpg','3 màu đen, bò, nâu'],...IT.map(it=>[it.img,it.n]),['img/ku40_bo2.jpg','Màu bò'],['img/ku40_de2.jpg','Màu đen'],['img/ku40_mau.jpg','Mặt da 3 màu']];
+ {g:'B9',c:'đen',sku:'KU40.1.B9.DE',p:290000,o:350000,img:'img/ku40_de.jpg'},
+ {g:'B9',c:'nâu',sku:'KU40.1.B9.NA',p:290000,o:350000,img:'img/ku40_na.jpg'},
+ {g:'B9',c:'bò',sku:'KU40.1.B9.BO',p:290000,o:350000,img:'img/ku40_bo.jpg'},
+ {g:'B8',c:'đen',sku:'KU40.1.B8.DE',p:215000,o:250000,img:'img/ku40b8_de.jpg'},
+ {g:'B8',c:'nâu',sku:'KU40.1.B8.NA',p:215000,o:250000,img:'img/ku40b8_na.jpg'}
+].map(it=>({...it,s:'Màu '+it.c,n:'Thắt lưng '+(it.g==='B9'?'da bò sáp':'da trâu')+' KU40, màu '+it.c}));
+const GROUPS=[['B9','Da bò sáp (KU40.B9)'],['B8','Da trâu (KU40.B8)']];
+const GAL=[['img/ku40_hero.jpg','Thắt lưng da bò sáp khóa kim đồng KU40.B9'],['img/ku40_3mau.jpg','Da bò sáp 3 màu đen, bò, nâu'],...IT.map(it=>[it.img,it.n]),['img/ku40b8_hero.jpg','Thắt lưng da trâu KU40.B8 đen và nâu'],['img/ku40b8_de2.jpg','Da trâu màu đen'],['img/ku40b8_na2.jpg','Da trâu màu nâu'],['img/ku40b8_de3.jpg','Da trâu màu đen, mặt bên'],['img/ku40_bo2.jpg','Da bò sáp màu bò'],['img/ku40_de2.jpg','Da bò sáp màu đen'],['img/ku40_mau.jpg','Mặt da bò sáp 3 màu']];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
 const Z=()=>IT.map(()=>0);
 const st={q:Z(),i:0};st.q[0]=1;
-$('pNow').textContent=P.each.toLocaleString('vi-VN');
-if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
+const setPrice=i=>{const it=IT[i];$('pNow').textContent=it.p.toLocaleString('vi-VN');$('pOld').textContent=vnd(it.o);$('pOff').textContent='-'+Math.round((1-it.p/it.o)*100)+'%'};
+setPrice(0);
 
 const track=$('track');
 track.innerHTML=GAL.map((g,i)=>`<div class="slide"><img src="${g[0]}" alt="${g[1]}"${i?' loading="lazy"':''}></div>`).join('');
@@ -266,7 +269,7 @@ const render=()=>{
   $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)}</span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' cái':'';
   $('hint').textContent=c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Thêm 1 cái nữa để được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
-  const first=st.q.findIndex(q=>q>0);
+  const first=st.q.findIndex(q=>q>0);setPrice(first<0?0:first);
   $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
   $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn màu';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
