@@ -244,10 +244,10 @@ BO.forEach(b=>{
  SINGLES.push({c:'đen',kh:b.d,sku:'L083CA10M.'+b.k+'.D',img:'img/bo2_b'+b.k+'_den.jpg'});
  SINGLES.push({c:'nâu',kh:b.n,sku:'L083CA10M.'+b.k+'.N',img:'img/bo2_b'+b.k+'_nau.jpg'});
 });
-SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:75000,img:x.img,s:'Dây '+x.c+' · khóa '+x.kh,n:'Dây '+x.c+', khóa '+x.kh}));
-BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ: khóa '+b.d+' + '+b.n,n:'Cả bộ 2 dây (đen khóa '+b.d+' + nâu khóa '+b.n+')'}));
+SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:75000,img:x.img,s:'Mặt khóa '+x.kh+' + dây '+x.c,n:'Mặt khóa '+x.kh+' + dây '+x.c}));
+BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083CA10M.'+b.k+'.2',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Cả bộ: mặt khóa '+b.d+' + dây đen, mặt khóa '+b.n+' + dây nâu',n:'Cả bộ 2 dây: mặt khóa '+b.d+' + dây đen, mặt khóa '+b.n+' + dây nâu'}));
 const GROUPS=[['le','Mua lẻ 1 dây · 75.000₫'],['bo','Mua cả bộ 2 dây đen + nâu · 110.000₫']];
-const GAL=[...SINGLES.map(x=>[x.img,'Dây '+x.c+', khóa '+x.kh]),...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Cả bộ 2 dây, khóa '+b.d+' và '+b.n])];
+const GAL=[...SINGLES.map(x=>[x.img,'Mặt khóa '+x.kh+' + dây '+x.c]),...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Cả bộ: mặt khóa '+b.d+' + dây đen, mặt khóa '+b.n+' + dây nâu'])];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
