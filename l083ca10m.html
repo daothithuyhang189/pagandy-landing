@@ -138,7 +138,7 @@ fbq('track', 'PageView');
   <div class="track" id="track"></div>
   <button class="nav prev" id="prev" aria-label="Ảnh trước">‹</button>
   <button class="nav next" id="next" aria-label="Ảnh sau">›</button>
-  <span class="count" id="count">1/12</span>
+  <span class="count" id="count">1/9</span>
   <div class="dots" id="dots"></div>
 </div>
 
@@ -247,7 +247,16 @@ BO.forEach(b=>{
 SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:75000,img:x.img,s:'Mặt khóa '+x.kh+' + dây '+x.c,n:'Mặt khóa '+x.kh+' + dây '+x.c}));
 BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083C.'+b.dc+'.A10M.DE+L083C.'+b.nc+'.A10M.NA',p:110000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
 const GROUPS=[['le','Mua lẻ 1 dây · 75.000₫'],['bo','Mua cả bộ 2 dây đen + nâu · 110.000₫']];
-const GAL=[...SINGLES.map(x=>[x.img,'Mặt khóa '+x.kh+' + dây '+x.c]),...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k])];
+const GAL=[
+ ['img/l083m_1.jpg','Thắt lưng nam L083CA10M dây đen, thông tin sản phẩm'],
+ ['img/l083m_2.jpg','Mặt khóa Z viền vàng + dây nâu'],
+ ['img/l083m_3.jpg','Mặt khóa PG + dây đen'],
+ ['img/l083m_4.jpg','Dây đen mặt khóa PG khi đeo'],
+ ['img/bo2_b4_nau.jpg','Mặt khóa Z + dây nâu'],
+ ...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k])
+];
+// bấm chọn mẫu thì ảnh trên lướt tới đúng ảnh đó; dây lẻ không còn ảnh riêng thì tới ảnh bộ chứa nó
+IT.forEach((it,i)=>{const k=GAL.findIndex(g=>g[0]===it.img);it.gi=k>=0?k:5+(i>>1)});
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
