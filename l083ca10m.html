@@ -138,7 +138,7 @@ fbq('track', 'PageView');
   <div class="track" id="track"></div>
   <button class="nav prev" id="prev" aria-label="Ảnh trước">‹</button>
   <button class="nav next" id="next" aria-label="Ảnh sau">›</button>
-  <span class="count" id="count">1/9</span>
+  <span class="count" id="count">1/10</span>
   <div class="dots" id="dots"></div>
 </div>
 
@@ -253,10 +253,11 @@ const GAL=[
  ['img/l083m_3.jpg','Mặt khóa PG + dây đen'],
  ['img/l083m_4.jpg','Dây đen mặt khóa PG khi đeo'],
  ['img/bo2_b4_nau.jpg','Mặt khóa Z + dây nâu'],
+ ['img/l083m_5.jpg','4 dây nâu và đen, mặt khóa Z và PG'],
  ...BO.map(b=>['img/bo2_b'+b.k+'.jpg','Bộ '+b.k])
 ];
 // bấm chọn mẫu thì ảnh trên lướt tới đúng ảnh đó; dây lẻ không còn ảnh riêng thì tới ảnh bộ chứa nó
-IT.forEach((it,i)=>{const k=GAL.findIndex(g=>g[0]===it.img);it.gi=k>=0?k:5+(i>>1)});
+IT.forEach((it,i)=>{const k=GAL.findIndex(g=>g[0]===it.img);it.gi=k>=0?k:6+(i>>1)});
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
