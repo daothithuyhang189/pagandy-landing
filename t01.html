@@ -157,7 +157,7 @@ fbq('track', 'PageView');
 
 <section>
   <h2>Chọn mẫu <small id="pickedName"></small></h2>
-  <div class="warn" style="margin:0 0 12px"><b>⚠️ Đo bản dây trước khi mua</b><br>Lấy thước đo <b>chiều rộng dây lưng</b> anh/chị đang dùng:<br>• Dây <b>dưới 3,5 cm</b> (khoảng 3,3 cm) → chọn <b>bản 3,5cm</b><br>• Dây <b>trên 3,5 cm đến 3,8 cm</b> → chọn <b>bản 4cm</b></div>
+  <div class="warn" style="margin:0 0 12px"><b>⚠️ Đo bản dây trước khi mua</b><br>Lấy thước đo <b>chiều rộng dây lưng</b> anh/chị đang dùng:<br>• Dây <b>3,3 cm</b> → chọn <b>bản 3,5cm</b><br>• Dây <b>trên 3,5 cm đến 3,8 cm</b> → chọn <b>bản 4cm</b></div>
   <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn mẫu. Muốn lấy nhiều mẫu thì bấm + ở từng mẫu.</p>
   <div class="grid" id="grid"></div>
 </section>
@@ -179,7 +179,7 @@ fbq('track', 'PageView');
     <li>Mặt khóa dán da bò dập vân cá sấu. Mẫu T06 gắn hình con cá sấu mạ vàng, mẫu T05 mặt da trơn vân cá sấu</li>
     <li>Khung hợp kim mạ vàng hồng, không lo han gỉ</li>
     <li>Khóa tỳ tự động, cài và tháo nhanh</li>
-    <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản dưới 3,5 cm (khoảng 3,3 cm). T05, T06: đen, nâu, bò.</li>
+    <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản 3,3 cm. T05, T06: đen, nâu, bò.</li>
     <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. Mẫu T05: đen, nâu, bò.</li>
   </ul>
   <img src="img/t06_thongso.jpg" alt="Thông số mặt khóa, dùng được dây bụng trơn và dây bụng có vạch kẻ" style="width:100%;border-radius:10px;margin-top:10px" loading="lazy">
@@ -199,7 +199,7 @@ fbq('track', 'PageView');
     <button class="x" id="close" aria-label="Đóng">×</button>
   </div>
   <form id="form" novalidate>
-    <div class="blk"><h3>Sản phẩm</h3><div class="warn" style="margin:0 0 8px">Nhớ đo bản dây: dưới 3,5cm chọn bản 3,5cm · từ 3,5 đến 3,8cm chọn bản 4cm</div><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
+    <div class="blk"><h3>Sản phẩm</h3><div class="warn" style="margin:0 0 8px">Nhớ đo bản dây: 3,3cm chọn bản 3,5cm · từ 3,5 đến 3,8cm chọn bản 4cm</div><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
     <div class="blk" style="border:0">
       <h3>Thông tin nhận hàng</h3>
       <label for="name">Họ và tên</label>
@@ -249,7 +249,7 @@ const IT=[
  {g:'4',m:'T05',c:'nâu',sku:'T054F.NA',p:95000,img:'img/t054f_na.jpg'},
  {g:'4',m:'T05',c:'bò',sku:'T054F.BO',p:95000,img:'img/t054f_bo.jpg'}
 ].map(it=>({...it,s:it.m+' · màu '+it.c,n:'Mặt khóa '+it.m+', màu '+it.c+', bản '+it.g+'cm'}));
-const GROUPS=[['3,5','Bản 3,5cm · cho dây dưới 3,5 cm'],['4','Bản 4cm · cho dây trên 3,5 đến 3,8 cm']];
+const GROUPS=[['3,5','Bản 3,5cm · cho dây 3,3 cm'],['4','Bản 4cm · cho dây trên 3,5 đến 3,8 cm']];
 const GAL=[['img/t0506_hero.jpg','Mặt khóa vân cá sấu T05, T06'],['img/t06_banner.jpg','Mặt khóa tỳ da bò dập vân cá sấu'],['img/t06_thongso.jpg','Thông số mặt khóa'],...IT.map(it=>[it.img,it.n])];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
