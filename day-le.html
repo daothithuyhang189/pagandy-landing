@@ -317,9 +317,11 @@ $('form').addEventListener('submit',e=>{
   const fin=()=>{$('form').hidden=true;$('done').hidden=false;sheet.scrollTop=0};
   const btn=$('form').querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi đơn...';
   const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:$('addr').value.trim(),note,items:lines.map(l=>l.sku+' x'+l.qty).join(', '),lines,sub:c.sub,disc:0,ship:c.ship,tot:c.tot,page:PAGE});
+  const dk='pgd_dup_'+JSON.parse(body).phone+'|'+JSON.parse(body).items;
+  try{const t=+localStorage.getItem(dk);if(t&&Date.now()-t<1800000){btn.disabled=false;btn.textContent='Đặt hàng';fin();return}localStorage.setItem(dk,Date.now())}catch(e){}
   fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
     .then(()=>{btn.disabled=false;btn.textContent='Đặt hàng';try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:c.n})}catch(e){}fin()})
-    .catch(()=>{btn.disabled=false;btn.textContent='Đặt hàng';$('eItems').textContent='Chưa gửi được đơn, anh/chị kiểm tra mạng và bấm Đặt hàng lại nhé';sheet.scrollTop=0});
+    .catch(()=>{try{localStorage.removeItem(dk)}catch(e){}btn.disabled=false;btn.textContent='Đặt hàng';$('eItems').textContent='Chưa gửi được đơn, anh/chị kiểm tra mạng và bấm Đặt hàng lại nhé';sheet.scrollTop=0});
 });
 }
 </script>
