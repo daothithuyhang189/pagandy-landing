@@ -182,6 +182,7 @@ fbq('track', 'PageView');
     <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản dưới 3,5 cm (khoảng 3,3 cm). T05, T06: đen, nâu, bò.</li>
     <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. Mẫu T05: đen, nâu, bò.</li>
   </ul>
+  <img src="img/t06_thongso.jpg" alt="Thông số mặt khóa, dùng được dây bụng trơn và dây bụng có vạch kẻ" style="width:100%;border-radius:10px;margin-top:10px" loading="lazy">
 </section>
 </main>
 
@@ -249,7 +250,7 @@ const IT=[
  {g:'4',m:'T05',c:'bò',sku:'T054F.BO',p:95000,img:'img/t054f_bo.jpg'}
 ].map(it=>({...it,s:it.m+' · màu '+it.c,n:'Mặt khóa '+it.m+', màu '+it.c+', bản '+it.g+'cm'}));
 const GROUPS=[['3,5','Bản 3,5cm · cho dây dưới 3,5 cm'],['4','Bản 4cm · cho dây trên 3,5 đến 3,8 cm']];
-const GAL=[['img/t0506_hero.jpg','Mặt khóa vân cá sấu T05, T06'],...IT.map(it=>[it.img,it.n])];
+const GAL=[['img/t0506_hero.jpg','Mặt khóa vân cá sấu T05, T06'],['img/t06_banner.jpg','Mặt khóa cá sấu'],['img/t06_thongso.jpg','Thông số mặt khóa'],...IT.map(it=>[it.img,it.n])];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
