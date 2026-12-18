@@ -317,8 +317,18 @@ $('form').addEventListener('submit',e=>{
   const fin=()=>{$('form').hidden=true;$('done').hidden=false;sheet.scrollTop=0};
   const btn=$('form').querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi đơn...';
   const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:$('addr').value.trim(),note,items:lines.map(l=>l.sku+' x'+l.qty).join(', '),lines,sub:c.sub,disc:0,ship:c.ship,tot:c.tot,page:PAGE});
-  const dk='pgd_dup_'+JSON.parse(body).phone+'|'+JSON.parse(body).items;
-  try{const t=+localStorage.getItem(dk);if(t&&Date.now()-t<1800000){btn.disabled=false;btn.textContent='Đặt hàng';fin();return}localStorage.setItem(dk,Date.now())}catch(e){}
+  const bj=JSON.parse(body),dk='pgd_dup_'+bj.phone+'|'+bj.addr+'|'+bj.items;
+  try{const t=+localStorage.getItem(dk);if(t&&Date.now()-t<1800000&&!window.__pgdForce){
+    btn.disabled=false;btn.textContent='Đặt hàng';
+    let m=document.getElementById('pgdDup');if(m)m.remove();
+    m=document.createElement('div');m.id='pgdDup';m.setAttribute('role','dialog');
+    m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+    m.innerHTML='<div style="background:#fff;color:#222;border-radius:14px;padding:22px 18px;max-width:340px;width:100%;font:17px/1.5 sans-serif;text-align:center"><p style="margin:0 0 16px">Anh/chị vừa đặt đơn trị giá <b>'+c.tot.toLocaleString('vi-VN')+'đ</b> và đơn đã được gửi đến bộ phận đóng hàng.<br>Anh/chị có muốn xác nhận đặt thêm đơn mới không?</p><button type="button" id="pgdYes" style="width:100%;padding:13px;margin-bottom:10px;border:0;border-radius:10px;background:#e8344e;color:#fff;font-size:17px;font-weight:600">Đặt thêm đơn mới</button><button type="button" id="pgdNo" style="width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;background:#fff;color:#222;font-size:17px">Không, giữ đơn cũ</button></div>';
+    document.body.appendChild(m);
+    document.getElementById('pgdNo').onclick=()=>{m.remove();fin()};
+    document.getElementById('pgdYes').onclick=()=>{m.remove();window.__pgdForce=1;$('form').requestSubmit()};
+    return}
+    window.__pgdForce=0;localStorage.setItem(dk,Date.now())}catch(e){}
   fetch(ORDER_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true})
     .then(()=>{btn.disabled=false;btn.textContent='Đặt hàng';try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:c.n})}catch(e){}fin()})
     .catch(()=>{try{localStorage.removeItem(dk)}catch(e){}btn.disabled=false;btn.textContent='Đặt hàng';$('eItems').textContent='Chưa gửi được đơn, anh/chị kiểm tra mạng và bấm Đặt hàng lại nhé';sheet.scrollTop=0});
