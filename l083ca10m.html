@@ -197,13 +197,19 @@ fbq('track', 'PageView');
     <div class="blk" style="border:0">
       <h3>Thông tin nhận hàng</h3>
       <label for="name">Họ và tên</label>
-      <input id="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
+      <input id="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
       <div class="err" id="eName"></div>
       <label for="phone">Số điện thoại</label>
       <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0912 345 678">
       <div class="err" id="ePhone"></div>
-      <label for="addr">Địa chỉ nhận hàng</label>
-      <textarea id="addr" autocomplete="street-address" placeholder="Số nhà, tên đường, phường/xã, tỉnh/thành phố"></textarea>
+      <label for="prov">Tỉnh/Thành phố</label>
+      <input id="prov" type="text" autocomplete="address-level1" placeholder="Ví dụ: Hà Nội">
+      <div class="err" id="eProv"></div>
+      <label for="ward">Phường/Xã</label>
+      <input id="ward" type="text" autocomplete="address-level2" placeholder="Ví dụ: phường Long Biên">
+      <div class="err" id="eWard"></div>
+      <label for="addr">Số nhà, đường hoặc thôn, xóm</label>
+      <input id="addr" type="text" autocomplete="address-line1" placeholder="Địa chỉ cụ thể">
       <div class="err" id="eAddr"></div>
       <label for="msg">Ghi chú <small>(không bắt buộc)</small></label>
       <input id="msg" placeholder="Ví dụ: giao giờ hành chính">
@@ -312,8 +318,11 @@ const okPhone=v=>/^0(3[2-9]|5[2689]|7[06-9]|8[1-9]|9\d)\d{7}$/.test(normPhone(v)
 const fields=[
   ['name','eName',v=>v.trim().length>=2&&/\p{L}/u.test(v)?'':'Vui lòng nhập họ tên người nhận'],
   ['phone','ePhone',v=>!v.trim()?'Vui lòng nhập số điện thoại':okPhone(v)?'':'Số điện thoại chưa đúng (10 số, ví dụ 0912345678)'],
-  ['addr','eAddr',v=>v.trim().length>=10?'':'Vui lòng ghi rõ số nhà, đường, phường/xã, tỉnh/thành']
+  ['prov','eProv',v=>v.trim().length>=2?'':'Vui lòng ghi tỉnh/thành phố'],
+  ['ward','eWard',v=>v.trim().length>=2?'':'Vui lòng ghi phường/xã'],
+  ['addr','eAddr',v=>v.trim().length>=3?'':'Vui lòng ghi địa chỉ cụ thể (số nhà, đường hoặc thôn, xóm)']
 ];
+const fullAddr=()=>['addr','ward','prov'].map(i=>$(i).value.trim()).join(', ');
 const check=(f,show)=>{const el=$(f[0]),m=f[2](el.value);if(show){$(f[1]).textContent=m;el.setAttribute('aria-invalid',!!m)}return !m};
 fields.forEach(f=>{$(f[0]).addEventListener('blur',()=>{if($(f[0]).value)check(f,true)});$(f[0]).addEventListener('input',()=>{if($(f[1]).textContent)check(f,true)})});
 
@@ -324,12 +333,12 @@ $('form').addEventListener('submit',e=>{
   if(bad.length){$(bad[0][0]).focus();return}
   const c=calc(),note=$('msg').value.trim();
   const lines=IT.map((it,i)=>st.q[i]?{sku:it.sku,qty:st.q[i]}:null).filter(Boolean);
-  $('recap').textContent=`Người nhận: ${$('name').value.trim()}\nSĐT: ${normPhone($('phone').value)}\nĐịa chỉ: ${$('addr').value.trim()}\nSản phẩm:\n${IT.map((it,i)=>st.q[i]?`  • ${it.n} × ${st.q[i]}`:'').filter(Boolean).join('\n')}\nPhí ship: ${c.ship?vnd(c.ship):'Miễn phí'}\nTổng thanh toán: ${vnd(c.tot)}`+(note?`\nGhi chú: ${note}`:'');
+  $('recap').textContent=`Người nhận: ${$('name').value.trim()}\nSĐT: ${normPhone($('phone').value)}\nĐịa chỉ: ${fullAddr()}\nSản phẩm:\n${IT.map((it,i)=>st.q[i]?`  • ${it.n} × ${st.q[i]}`:'').filter(Boolean).join('\n')}\nPhí ship: ${c.ship?vnd(c.ship):'Miễn phí'}\nTổng thanh toán: ${vnd(c.tot)}`+(note?`\nGhi chú: ${note}`:'');
   const fin=()=>{$('form').hidden=true;$('done').hidden=false;sheet.scrollTop=0};
   const btn=$('form').querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi đơn...';
   const tags=IT.map((it,i)=>it.g==='bo'&&st.q[i]?(it.s+(st.q[i]>1?' x'+st.q[i]:'')):'').filter(Boolean).join(', ');
   const sheetNote=tags?(tags+(note?' | Khách ghi: '+note:'')):note;
-  const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:$('addr').value.trim(),note:sheetNote,items:lines.map(l=>l.sku+' x'+l.qty).join(', '),lines,sub:c.sub,disc:0,ship:c.ship,tot:c.tot,page:PAGE});
+  const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:fullAddr(),note:sheetNote,items:lines.map(l=>l.sku+' x'+l.qty).join(', '),lines,sub:c.sub,disc:0,ship:c.ship,tot:c.tot,page:PAGE});
   const dh=JSON.parse(body);dh.v=2;
   dh.names=$('recap').textContent.split('\n').filter(l=>l.includes('•')).map(l=>l.replace(/^\s*•\s*/,'').replace(/ \([A-Z0-9.]+\)$/,'')).join(', ');
   const loi=()=>{btn.disabled=false;btn.textContent='Đặt hàng';$('eItems').textContent='Chưa gửi được đơn, anh/chị kiểm tra mạng và bấm Đặt hàng lại nhé';sheet.scrollTop=0};
