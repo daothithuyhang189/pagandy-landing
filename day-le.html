@@ -268,7 +268,7 @@ const KINDS=[
   note:'<b>⚠️ Lưu ý</b><br>• Bụng dây có <b>răng cài</b>, hiện có dây B1<br>• <b>KHÔNG KÈM MẶT KHÓA</b> · rộng 3,5cm · dùng cho <b>mặt khóa gạt</b>'}
 ];
 const BASE=IT.slice();IT.length=0;
-KINDS.forEach(K=>BASE.forEach((it,b)=>{if(!K.g.includes(it.g)||(K.x||[]).includes(it.c))return;const kt=K.t.replace('Dây ','').toLowerCase();IT.push({...it,k:K.k,b,sku:it.sku+K.suf,p:it.p+K.add,o:it.o+K.add,
+KINDS.forEach(K=>BASE.forEach((it,b)=>{if(!K.g.includes(it.g)||(K.x||[]).includes(it.c))return;const kt=K.t.replace('Dây ','').toLowerCase();IT.push({...it,k:K.k,b,sku:K.k==='RC'?(it.c==='đen'?'B1G.DE':'B1G.NA'):it.sku+K.suf,p:it.p+K.add,o:it.o+K.add,
  s:'Dây '+it.g+' · màu '+it.c,n:'Dây lưng '+it.g+' '+kt+(K.k==='DL'?' + đai nối':'')+', màu '+it.c+' (KHÔNG KÈM MẶT KHÓA)'})}));
 const GROUPS=[['B4','Dây B4 · giá rẻ, chưa xử lý cạnh'],['B1','Dây B1 · cháy cạnh đẹp'],['B8','Dây B8 · bản đẹp nhất, sơn bụng, cháy cạnh']];
 const GAL=[['img/day_hero.jpg','Dây lưng da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA'],...BASE.map(it=>[it.img,'Dây lưng '+it.g+' màu '+it.c])];
