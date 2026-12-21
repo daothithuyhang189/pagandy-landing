@@ -5,9 +5,9 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA B4, B1, B8 | Pagandy Leather</title>
-<meta name="description" content="Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA, bản 3,5cm, dài 1m10 đến 1m30, dùng cho mặt khóa lăn tự động. Dòng B4, B1, B8. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta name="description" content="Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA, bản 3,5cm, dài 1m10 đến 1m30, có loại trơn, đục lỗ, răng cài. Dòng B4, B1, B8. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA B4, B1, B8">
-<meta property="og:description" content="Da trâu nguyên miếng, bản 3,5cm, dùng cho mặt khóa lăn tự động. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta property="og:description" content="Da trâu nguyên miếng, bản 3,5cm, có loại trơn, đục lỗ, răng cài. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:image" content="img/day_hero.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
@@ -52,6 +52,11 @@ h1{font-size:17px;line-height:1.4;margin:10px 0 6px;font-weight:600}
 .warn{background:#fff6e0;color:#6b4a00;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:10px}
 h2{font-size:17px;margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 h2 small{font-size:14px;font-weight:400;color:var(--mute)}
+ .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kind{border:2px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;padding-bottom:6px}
+.kind img,.kind .noimg{display:grid;place-items:center;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;color:var(--mute);font-size:12px}
+.kind b{display:block;font-size:14px}.kind span{display:block;font-size:12px;color:var(--mute);line-height:1.3;padding:0 4px}
+.kind[aria-pressed=true]{border-color:var(--hot);background:var(--soft)}
 .sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .set{border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;min-height:44px}
 .set b{display:block;font-size:16px}
@@ -144,15 +149,17 @@ fbq('track', 'PageView');
 
 <section>
   <div class="pr"><span class="off" id="pOff"></span><span class="now"><span id="pFrom" style="font-size:14px;font-weight:600">từ </span><b id="pNow"></b>₫</span><span class="old" id="pOld"></span></div>
-  <h1>Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA, bản 3,5cm, dài 1m10 đến 1m30, dùng cho mặt khóa lăn tự động B4, B1, B8</h1>
+  <h1>Dây lưng nam da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA, bản 3,5cm, dài 1m10 đến 1m30, loại trơn, đục lỗ, răng cài B4, B1, B8</h1>
   <div class="meta">Đã bán 250+ trên sàn</div>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
     <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">mua 1 dây cũng miễn ship</span></div></div>
 </section>
 
 <section>
-  <h2>Chọn mẫu <small id="pickedName"></small></h2>
-  <div class="warn" style="margin:0 0 12px"><b>⚠️ Lưu ý trước khi mua</b><br>• Đây là <b>dây lẻ, KHÔNG KÈM MẶT KHÓA</b><br>• Dây rộng <b>3,5 cm</b>, dùng cho <b>mặt khóa lăn tự động bản 3,6cm</b>. Anh/chị đo lòng trong mặt khóa đang dùng xem có vừa không<br>• Dây dài <b>1m10 đến 1m30</b>, cắt ngắn cho vừa vòng bụng</div>
+  <h2>1. Chọn kiểu dây</h2>
+  <div class="kinds" id="kinds"></div>
+  <div class="warn" style="margin:0 0 14px" id="kindNote"></div>
+  <h2>2. Chọn màu, mẫu <small id="pickedName"></small></h2>
   <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn mẫu. Muốn lấy nhiều mẫu thì bấm + ở từng mẫu.</p>
   <div class="grid" id="grid"></div>
 </section>
@@ -173,7 +180,7 @@ fbq('track', 'PageView');
   <ul>
     <li>Da trâu thật nguyên miếng, cắt từ tấm da trâu lớn, mặt da sần tự nhiên</li>
     <li>Dây rộng 3,5 cm, dài 1m10 đến 1m30, KHÔNG KÈM MẶT KHÓA</li>
-    <li>Dùng cho mặt khóa lăn tự động bản 3,6cm</li>
+    <li>Dây trơn: cho mặt khóa lăn tự động bản 3,6cm. Đục lỗ (kèm đai nối): cho khóa kim. Răng cài: cho khóa gạt</li>
     <li><b>Dây B4</b> (giá rẻ): da thô, bụng nhám, chưa xử lý cạnh. Màu đen, nâu, bò, nâu vàng</li>
     <li><b>Dây B1</b> (cháy cạnh đẹp): da thô, bụng nhám, cạnh đã cháy. Màu đen, nâu</li>
     <li><b>Dây B8</b> (bản đẹp nhất): sơn bụng mịn hạn chế xơ da dính quần áo, cạnh đã cháy hạn chế xước tay. Màu đen, nâu</li>
@@ -195,7 +202,7 @@ fbq('track', 'PageView');
     <button class="x" id="close" aria-label="Đóng">×</button>
   </div>
   <form id="form" novalidate>
-    <div class="blk"><h3>Sản phẩm</h3><div class="warn" style="margin:0 0 8px">Dây lẻ KHÔNG KÈM MẶT KHÓA · rộng 3,5cm, dùng cho mặt khóa lăn bản 3,6cm</div><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
+    <div class="blk"><h3>Sản phẩm</h3><div class="warn" style="margin:0 0 8px">Dây lẻ KHÔNG KÈM MẶT KHÓA · rộng 3,5cm</div><div id="items"></div><div class="hint" id="hint"></div><div class="err" id="eItems"></div></div>
     <div class="blk" style="border:0">
       <h3>Thông tin nhận hàng</h3>
       <label for="name">Họ và tên</label>
@@ -250,14 +257,26 @@ const IT=[
  {g:'B1',c:'nâu',sku:'B1L.2',p:135000,o:150000,img:'img/day_b1_2.jpg'},
  {g:'B8',c:'đen',sku:'B8L.1',p:145000,o:155000,img:'img/day_b8_1.jpg'},
  {g:'B8',c:'nâu',sku:'B8L.2',p:145000,o:155000,img:'img/day_b8_2.jpg'}
-].map(it=>({...it,s:'Dây '+it.g+' · màu '+it.c,n:'Dây lưng '+it.g+', màu '+it.c+' (KHÔNG KÈM MẶT KHÓA)'}));
+];
+// kiểu dây: add = tiền cộng thêm so với dây trơn
+const KINDS=[
+ {k:'T',t:'Dây trơn',h:'Không kèm khóa',add:0,suf:'',g:['B4','B1','B8'],img:'img/day_kieu_tron.jpg',
+  note:'<b>⚠️ Lưu ý</b><br>• <b>KHÔNG KÈM MẶT KHÓA</b> · rộng 3,5cm, dài 1m10 đến 1m30<br>• Dùng cho <b>mặt khóa lăn tự động bản 3,6cm</b>'},
+ {k:'DL',x:['bò','nâu vàng'],t:'Đục lỗ',h:'Kèm đai nối cùng màu dây đặt<br>Không kèm khóa',add:15000,suf:'-DL',g:['B4','B1','B8'],img:'img/day_kieu_duclo.jpg',
+  note:'<b>⚠️ Lưu ý</b><br>• Dây đã đục lỗ, <b>kèm bộ đai nối cùng màu dây đặt</b><br>• <b>KHÔNG KÈM MẶT KHÓA</b> · rộng 3,5cm · dùng cho <b>mặt khóa kim</b>'},
+ {k:'RC',t:'Răng cài',h:'Không kèm khóa',add:25000,suf:'-RC',g:['B1'],img:'img/day_kieu_rangcai.jpg',
+  note:'<b>⚠️ Lưu ý</b><br>• Bụng dây có <b>răng cài</b>, hiện có dây B1<br>• <b>KHÔNG KÈM MẶT KHÓA</b> · rộng 3,5cm · dùng cho <b>mặt khóa gạt</b>'}
+];
+const BASE=IT.slice();IT.length=0;
+KINDS.forEach(K=>BASE.forEach((it,b)=>{if(!K.g.includes(it.g)||(K.x||[]).includes(it.c))return;const kt=K.t.replace('Dây ','').toLowerCase();IT.push({...it,k:K.k,b,sku:it.sku+K.suf,p:it.p+K.add,o:it.o+K.add,
+ s:'Dây '+it.g+' · màu '+it.c,n:'Dây lưng '+it.g+' '+kt+(K.k==='DL'?' + đai nối':'')+', màu '+it.c+' (KHÔNG KÈM MẶT KHÓA)'})}));
 const GROUPS=[['B4','Dây B4 · giá rẻ, chưa xử lý cạnh'],['B1','Dây B1 · cháy cạnh đẹp'],['B8','Dây B8 · bản đẹp nhất, sơn bụng, cháy cạnh']];
-const GAL=[['img/day_hero.jpg','Dây lưng da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA'],...IT.map(it=>[it.img,it.n])];
+const GAL=[['img/day_hero.jpg','Dây lưng da trâu nguyên miếng KHÔNG KÈM MẶT KHÓA'],...BASE.map(it=>[it.img,'Dây lưng '+it.g+' màu '+it.c])];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
 const Z=()=>IT.map(()=>0);
-const st={q:Z(),i:0};st.q[0]=1;
+const st={q:Z(),i:0,k:'T'};st.q[0]=1;
 $('pNow').textContent=P.each.toLocaleString('vi-VN');
 if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
 
@@ -277,8 +296,10 @@ const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
   const c=calc();
-    $('grid').innerHTML=GROUPS.map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
-  $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div>${stp(i)}</div>`).join('');
+    $('kinds').innerHTML=KINDS.map(K=>`<button type="button" class="kind" data-k="${K.k}" aria-pressed="${st.k===K.k}">${K.img?`<img src="${K.img}" alt="Bụng ${K.t}">`:'<div class="noimg">chờ ảnh</div>'}<b>${K.t}</b><span>${K.h}</span></button>`).join('');
+    $('kindNote').innerHTML=KINDS.find(K=>K.k===st.k).note;
+    $('grid').innerHTML=GROUPS.filter(([g])=>IT.some(it=>it.k===st.k&&it.g===g)).map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g||it.k!==st.k?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
+  $('items').innerHTML=IT.map((it,i)=>!st.q[i]?'':`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' dây':'';
   $('hint').textContent=c.n?'Đơn được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
@@ -288,8 +309,9 @@ const render=()=>{
   if(c.n)$('eItems').textContent='';
 };
 document.addEventListener('click',e=>{
+  const k=e.target.closest('[data-k]');if(k){const old=st.k;st.k=k.dataset.k;if(old!==st.k&&count()<=1){st.q=Z();st.q[IT.findIndex(it=>it.k===st.k)]=1}render();return}
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=Z();st.q[i]=n;go(i+1);render();return}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;if(count()<=1){st.q=Z();st.q[i]=1}else st.q[i]=Math.min(20,st.q[i]+1);go(IT[i].b+1);render();return}
   
 });
 render();
