@@ -294,7 +294,7 @@ const render=()=>{
   $('hint').textContent=c.n?(c.ship?'Phí ship '+vnd(c.ship)+'. Mua cả bộ hoặc từ 2 dây được miễn ship':'Đơn được miễn phí vận chuyển'):'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
   $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=c.n?vnd(c.tot):'từ '+vnd(P.each);$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
-  $('buySub').textContent=!c.n?'Mua 2 chiếc để miễn phí giao hàng':c.ship?vnd(c.tot)+' · Mua 2 chiếc để miễn phí giao hàng':c.n+' sản phẩm · '+vnd(c.tot)+' · Miễn ship';
+  $('buySub').textContent=!c.n?'Mua 2 chiếc để miễn phí giao hàng':c.ship?vnd(c.tot)+' (gồm 20k phí giao hàng)':c.n+' sản phẩm · '+vnd(c.tot)+' · Miễn ship';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
 };
