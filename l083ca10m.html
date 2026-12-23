@@ -182,7 +182,7 @@ fbq('track', 'PageView');
 
 <nav class="bar">
   <button class="ic" id="topBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></svg>Cửa hàng</button>
-  <button class="buy" id="buyBtn">Mua ngay<small id="buySub">Chọn mẫu</small></button>
+  <button class="buy" id="buyBtn">Mua ngay<small id="buySub">Mua 2 chiếc để miễn phí giao hàng</small></button>
 </nav>
 
 <div class="dim" id="dim"></div>
@@ -294,7 +294,7 @@ const render=()=>{
   $('hint').textContent=c.n?(c.ship?'Phí ship '+vnd(c.ship)+'. Mua cả bộ hoặc từ 2 dây được miễn ship':'Đơn được miễn phí vận chuyển'):'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
   $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=c.n?vnd(c.tot):'từ '+vnd(P.each);$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
-  $('buySub').textContent=c.n?c.n+' sản phẩm · '+vnd(c.tot)+(c.ship?' (gồm ship 20k)':' · Miễn ship'):'Chọn mẫu';
+  $('buySub').textContent=!c.n?'Mua 2 chiếc để miễn phí giao hàng':c.ship?vnd(c.tot)+' · Mua 2 chiếc để miễn phí giao hàng':c.n+' sản phẩm · '+vnd(c.tot)+' · Miễn ship';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
 };
