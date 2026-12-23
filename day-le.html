@@ -276,7 +276,7 @@ const GAL=[['img/day_hero.jpg','Dây lưng da trâu nguyên miếng KHÔNG KÈM 
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
 const Z=()=>IT.map(()=>0);
-const st={q:Z(),i:0,k:'T'};st.q[0]=1;
+const st={q:Z(),i:0,k:'T'};
 $('pNow').textContent=P.each.toLocaleString('vi-VN');
 if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
 
@@ -303,13 +303,13 @@ const render=()=>{
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' dây':'';
   $('hint').textContent=c.n?'Đơn được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
-  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
+  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=c.n?vnd(c.tot):'Chưa chọn';$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
   $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn mẫu';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
 };
 document.addEventListener('click',e=>{
-  const k=e.target.closest('[data-k]');if(k){const old=st.k;st.k=k.dataset.k;if(old!==st.k&&count()<=1){st.q=Z();st.q[IT.findIndex(it=>it.k===st.k)]=1}render();return}
+  const k=e.target.closest('[data-k]');if(k){st.k=k.dataset.k;render();return}
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
   const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;if(count()<=1){st.q=Z();st.q[i]=1}else st.q[i]=Math.min(20,st.q[i]+1);go(IT[i].b+1);render();return}
   
@@ -317,7 +317,7 @@ document.addEventListener('click',e=>{
 render();
 
 const sheet=$('sheet'),dim=$('dim');
-const open=()=>{if(!count()){st.q=Z();st.q[0]=1}render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
+const open=()=>{if(!count()){$('grid').scrollIntoView({behavior:'smooth'});return}render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=open;$('openPick').onclick=open;
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;

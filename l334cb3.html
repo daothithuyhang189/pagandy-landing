@@ -252,7 +252,7 @@ const GAL=[['img/l334_hero.jpg?v=2','Thắt lưng L334 mặt chữ T, PG, B'],..
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
 const Z=()=>IT.map(()=>0);
-const st={q:Z(),i:0};st.q[0]=1;
+const st={q:Z(),i:0};
 $('pNow').textContent=P.each.toLocaleString('vi-VN');
 if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
 
@@ -277,7 +277,7 @@ const render=()=>{
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' cái':'';
   $('hint').textContent=c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Đơn được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
-  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
+  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=c.n?vnd(c.tot):'Chưa chọn';$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
   $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn mẫu';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
@@ -289,7 +289,7 @@ document.addEventListener('click',e=>{
 render();
 
 const sheet=$('sheet'),dim=$('dim');
-const open=()=>{if(!count()){st.q=Z();st.q[0]=1}render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
+const open=()=>{render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=open;$('openPick').onclick=open;
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;

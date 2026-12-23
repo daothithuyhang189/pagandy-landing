@@ -252,7 +252,7 @@ const GAL=[['img/ku40_hero.jpg','Thắt lưng da bò sáp khóa kim đồng KU40
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
 const Z=()=>IT.map(()=>0);
-const st={q:Z(),i:0};st.q[0]=1;
+const st={q:Z(),i:0};
 const setPrice=i=>{const it=IT[i];$('pNow').textContent=it.p.toLocaleString('vi-VN');$('pOld').textContent=vnd(it.o);$('pOff').textContent='-'+Math.round((1-it.p/it.o)*100)+'%'};
 setPrice(0);
 
@@ -277,7 +277,7 @@ const render=()=>{
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' cái':'';
   $('hint').textContent=c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Thêm 1 cái nữa để được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);setPrice(first<0?0:first);
-  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=vnd(c.tot);$('shName').textContent=c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển');
+  $('shImg').src=IT[first<0?0:first].img;$('shPrice').textContent=c.n?vnd(c.tot):'Chưa chọn';$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
   $('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn màu';
   $('sSub').textContent=vnd(c.sub);$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
@@ -289,7 +289,7 @@ document.addEventListener('click',e=>{
 render();
 
 const sheet=$('sheet'),dim=$('dim');
-const open=()=>{if(!count()){st.q=Z();st.q[0]=1}render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
+const open=()=>{render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:PAGE})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=open;$('openPick').onclick=open;
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;
