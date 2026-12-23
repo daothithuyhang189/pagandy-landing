@@ -284,9 +284,7 @@ $('prev').onclick=()=>{hold();go(st.i-1)};$('next').onclick=()=>{hold();go(st.i+
 setInterval(()=>{if(document.hidden||Date.now()<pauseUntil||$('sheet').classList.contains('on'))return;go(st.i+1)},3000);
 
 const count=()=>st.q.reduce((a,b)=>a+b,0);
-// 2 dây lẻ (đen + nâu) đúng cùng 1 bộ thì tính giá bộ; dây lẻ thứ 2j, 2j+1 thuộc bộ j
-const pairs=()=>BO.map((b,j)=>Math.min(st.q[2*j],st.q[2*j+1]));
-const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0)-pairs().reduce((a,m,j)=>a+m*(IT[2*j].p+IT[2*j+1].p-IT[8+j].p),0),ship=n>=P.free||!n||st.q.some((q,i)=>q&&IT[i].g==='bo')?0:P.ship;return{n,sub,ship,tot:sub+ship}};
+const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=P.free||!n||st.q.some((q,i)=>q&&IT[i].g==='bo')?0:P.ship;return{n,sub,ship,tot:sub+ship}};
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
   const c=calc();
@@ -339,8 +337,7 @@ $('form').addEventListener('submit',e=>{
   $('recap').textContent=`Người nhận: ${$('name').value.trim()}\nSĐT: ${normPhone($('phone').value)}\nĐịa chỉ: ${fullAddr()}\nSản phẩm:\n${IT.map((it,i)=>st.q[i]?`  • ${it.n} × ${st.q[i]}`:'').filter(Boolean).join('\n')}\nPhí ship: ${c.ship?vnd(c.ship):'Miễn phí'}\nTổng thanh toán: ${vnd(c.tot)}`+(note?`\nGhi chú: ${note}`:'');
   const fin=()=>{$('form').hidden=true;$('done').hidden=false;sheet.scrollTop=0};
   const btn=$('form').querySelector('[type=submit]');btn.disabled=true;btn.textContent='Đang gửi đơn...';
-  const pr=pairs();
-  const tags=BO.map((b,j)=>{const m=st.q[8+j]+pr[j];return m?'Bộ '+b.k+(m>1?' x'+m:''):''}).filter(Boolean).join(', ');
+  const tags=IT.map((it,i)=>it.g==='bo'&&st.q[i]?(it.s+(st.q[i]>1?' x'+st.q[i]:'')):'').filter(Boolean).join(', ');
   const sheetNote=tags?(tags+(note?' | Khách ghi: '+note:'')):note;
   const body=JSON.stringify({name:$('name').value.trim(),phone:normPhone($('phone').value),addr:fullAddr(),note:sheetNote,items:lines.map(l=>l.sku+' x'+l.qty).join(', '),lines,sub:c.sub,disc:0,ship:c.ship,tot:c.tot,page:PAGE});
   const dh=JSON.parse(body);dh.v=2;
