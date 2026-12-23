@@ -152,7 +152,7 @@ fbq('track', 'PageView');
 
 <section>
   <h2>Chọn mẫu <small id="pickedName"></small></h2>
-  <div class="warn" style="margin:0 0 12px"><b>Lưu ý</b><br>• Mỗi bộ gồm <b>2 dây: 1 đen, 1 nâu</b>, mỗi dây kèm mặt khóa<br>• Mua <b>lẻ 1 dây: 69.000₫</b>, mua <b>cả bộ 2 dây: 120.000₫</b> (miễn ship)<br>• Mua 1 dây phí ship <b>20.000₫</b>, từ 2 dây miễn ship<br>• Dây dài <b>1m2</b>, bản rộng <b>3,6cm</b></div>
+  <div class="warn" style="margin:0 0 12px"><b>Lưu ý</b><br>• <b>Bộ có sẵn</b> (1 đen + 1 nâu, kèm mặt khóa): <b>120.000₫</b>, miễn ship<br>• <b>Dây lẻ tự chọn</b> (kèm mặt khóa): <b>69.000₫/dây</b><br>• Mua 1 dây ship <b>20.000₫</b>, từ 2 dây miễn ship<br>• Dây dài <b>1m2</b>, rộng <b>3,6cm</b></div>
   <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn. Muốn lấy nhiều thì bấm + ở từng mục.</p>
   <div class="grid" id="grid"></div>
 </section>
@@ -253,7 +253,7 @@ BO.forEach(b=>{
 });
 SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:69000,img:x.img,s:'Mặt khóa '+x.kh+' + dây '+x.c,n:'Mặt khóa '+x.kh+' + dây '+x.c}));
 BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083C.'+b.dc+'.A10M.DE+L083C.'+b.nc+'.A10M.NA',p:120000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
-const GROUPS=[['le','Mua lẻ 1 dây · 69.000₫'],['bo','Mua cả bộ 2 dây đen + nâu · 120.000₫']];
+const GROUPS=[['bo','Bộ có sẵn (1 đen + 1 nâu) · 120.000₫'],['le','Dây lẻ tự chọn · 69.000₫/dây']];
 const GAL=[
  ['img/l083m_1.jpg','Thắt lưng nam L083CA10M dây đen, thông tin sản phẩm'],
  ['img/l083m_2.jpg','Mặt khóa Z viền vàng + dây nâu'],
@@ -289,7 +289,7 @@ const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" a
 const render=()=>{
   const c=calc();
     $('grid').innerHTML=GROUPS.map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)}</span></div></button>${stp(i)}</div>`).join('')).join('');
-  $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)}</span></div>${stp(i)}</div>`).join('');
+  $('items').innerHTML=GROUPS.map(([g])=>IT.map((it,i)=>it.g!==g?'':`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)}</span></div>${stp(i)}</div>`).join('')).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' dây':'';
   $('hint').textContent=c.n?(c.ship?'Phí ship '+vnd(c.ship)+'. Mua cả bộ hoặc từ 2 dây được miễn ship':'Đơn được miễn phí vận chuyển'):'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
