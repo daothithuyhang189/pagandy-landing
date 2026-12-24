@@ -387,11 +387,13 @@ const st={q:[0,0,0,0,0,0],i:0};let want=0;
 let mode='face',view='face';
 const $=id=>document.getElementById(id);
 const im=i=>i<0?IMG.bt[-i-1]:IMG.v[i];
+const L={};// tồn từng mã, lấy từ Sapo
+const con=i=>L[SKU[i]]??20,conBo=(m,k)=>L[SKU[m]+'.'+SKU[k]]??20;
 const belts=()=>st.q[4]+st.q[5];
 
 const track=$('track');
 const AL=['Mặt khóa thắt lưng L05, 4 mẫu',...M];
-track.innerHTML=[IMG.hero,...IMG.v].map((s,i)=>`<div class="slide"><img src="${s}" alt="${AL[i]}"${i?' loading="lazy"':''}></div>`).join('');
+track.innerHTML=[IMG.hero,...IMG.v].map((s,i)=>`<div class="slide" data-m="${i-1}"><img src="${s}" alt="${AL[i]}"${i?' loading="lazy"':''}></div>`).join('');
 const go=i=>{const n=track.children.length;st.i=(i+n)%n;track.scrollTo({left:st.i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const dots=()=>{$('dots').innerHTML=[...track.children].map((_,k)=>`<i class="${k===st.i?'on':''}"></i>`).join('')};dots();
 track.addEventListener('scroll',()=>{st.i=Math.round(track.scrollLeft/track.clientWidth);$('count').textContent=(st.i+1)+'/'+track.children.length;dots()},{passive:true});
@@ -407,58 +409,73 @@ const SETS=[{n:1,t:'Mua 1 cái'},{n:2,t:'Mua 2 cái'}];
 const count=()=>st.q.reduce((a,b)=>a+b,0);
 const faces=()=>st.q.slice(0,4).reduce((a,b)=>a+b,0);
 const calc=()=>{const sub=st.q.reduce((a,q,i)=>a+q*pr(i),0),n=count(),ship=n>=P.free||!n?0:P.ship;const disc=mode==='bo'?Math.max(0,sub-P.set):0;return{n,sub,ship,disc,tot:sub-disc+ship}};
+const conMat=()=>[0,1,2,3].some(i=>con(i)>0),conCaBo=()=>[0,1,2,3].some(i=>conBo(i,4)>0||conBo(i,5)>0);
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
   const c=calc(),f=faces();
-  $('items').innerHTML=IT.map((it,i)=>(mode==='bo'?st.q[i]>0:i<4)?`<div class="irow"><img src="${im(it.img)}" alt=""><div class="nm">${it.n}<span>${vnd(pr(i))}</span></div>${mode==='bo'?'':stp(i)}</div>`:'').join('');
+  $('items').innerHTML=IT.map((it,i)=>(mode==='bo'?st.q[i]>0:i<4&&con(i)>0)?`<div class="irow"><img src="${im(it.img)}" alt=""><div class="nm">${it.n}<span>${vnd(pr(i))}</span></div>${mode==='bo'?'':stp(i)}</div>`:'').join('');
   $('hint').textContent=mode==='bo'?'Đơn cả bộ được miễn phí vận chuyển':c.n>=P.free?'Đơn được miễn phí vận chuyển':c.n?'Thêm 1 sản phẩm nữa để được miễn phí vận chuyển':'Chọn ít nhất 1 sản phẩm';
   const first=st.q.findIndex(q=>q>0);
   $('sets').innerHTML=SETS.map(x=>{const t=x.n*P.each,fr=x.n>=P.free;return `<button type="button" class="set" data-set="${x.n}" aria-pressed="${(f||want)===x.n&&!belts()}">${x.hot?`<span class="hotb">${x.hot}</span>`:''}<b>${x.t}</b><span class="pp">${vnd(t)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
-  $('grid').innerHTML=M.map((n,i)=>`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${IMG.v[i]}" alt="${n}"><div class="lb">${n}<span>${vnd(P.each)}</span></div></button>${stp(i)}</div>`).join('');
+  $('grid').innerHTML=!conMat()?'<p style="padding:16px;font-weight:600">Mặt khóa lẻ tạm hết hàng</p>':M.map((n,i)=>con(i)<1?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${IMG.v[i]}" alt="${n}"><div class="lb">${n}<span>${vnd(P.each)}</span></div></button>${stp(i)}</div>`).join('');
   $('pickedName').textContent=f?'Đã chọn '+f+' cái':'';
   $('shImg').src=first<0?IMG.v[0]:im(IT[first].img);$('shPrice').textContent=c.n?vnd(c.tot):'Chưa chọn';$('shName').textContent=c.n?c.n+' sản phẩm'+(c.ship?' · ship '+vnd(c.ship):' · Miễn phí vận chuyển'):'Chưa chọn mẫu';
   if(view==='face')$('buySub').textContent=c.n?c.n+' sản phẩm · '+(c.ship?'ship '+vnd(c.ship):'Miễn phí vận chuyển'):'Chọn mẫu';
   $('sSub').textContent=vnd(c.sub);$('sDisc').textContent='-'+vnd(c.disc);$('sDiscRow').hidden=!c.disc;$('sShip').textContent=c.ship?vnd(c.ship):'Miễn phí';$('sTot').textContent=vnd(c.tot);
   if(c.n)$('eItems').textContent='';
 };
-const bump=(i,d)=>{st.q[i]=Math.max(0,Math.min(20,st.q[i]+d));render()};
+const bump=(i,d)=>{st.q[i]=Math.max(0,Math.min(20,con(i),st.q[i]+d));render()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');if(b){bump(+b.dataset.i,+b.dataset.d);return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,f=faces()||want||1;st.q=[0,0,0,0,st.q[4],st.q[5]];st.q[i]=f;render();return}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,f=faces()||want||1;st.q=[0,0,0,0,st.q[4],st.q[5]];st.q[i]=Math.min(f,con(i));render();return}
   const s=e.target.closest('[data-set]');if(s){const n=+s.dataset.set,f=faces();
     want=n;
     if(f===0){}
-    else if(f>n){const k=st.q.findIndex((q,i)=>i<4&&q>0);st.q=[0,0,0,0,0,0];st.q[k]=n}
-    else{const k=st.q.findIndex((q,i)=>i<4&&q>0);st.q[k]+=n-f;st.q[4]=st.q[5]=0}
+    else if(f>n){const k=st.q.findIndex((q,i)=>i<4&&q>0);st.q=[0,0,0,0,0,0];st.q[k]=Math.min(n,con(k))}
+    else{const k=st.q.findIndex((q,i)=>i<4&&q>0);st.q[k]=Math.min(st.q[k]+n-f,con(k));st.q[4]=st.q[5]=0}
     render()}
 });
 
 const sheet=$('sheet'),dim=$('dim');
-const open=m=>{mode=m||'face';if(mode==='bo'){st.q=[0,0,0,0,0,0];st.q[bs.m]=1;st.q[bs.k]=1}else if(belts()>0)st.q=[0,0,0,0,0,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:mode==='bo'?'ca-bo':'mat-khoa'})}catch(e){}};
+const open=m=>{if(m==='bo'?!conCaBo():!conMat())return;mode=m||'face';if(mode==='bo'){st.q=[0,0,0,0,0,0];st.q[bs.m]=1;st.q[bs.k]=1}else if(belts()>0)st.q=[0,0,0,0,0,0];render();$('form').hidden=false;$('done').hidden=true;sheet.classList.add('on');dim.classList.add('on');document.body.style.overflow='hidden';try{fbq('track','InitiateCheckout',{currency:'VND',content_category:mode==='bo'?'ca-bo':'mat-khoa'})}catch(e){}};
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=()=>open(view);$('cartBtn').onclick=()=>open(view);$('openPick').onclick=()=>open('face');const bs={m:0,k:4};
 const bRender=()=>{
   const j=bs.k===5?bs.m+4:bs.m;
-  $('bSets').innerHTML=[...M.map((n,i)=>[n+' + dây đen',IMG.comboD[i],i]),...M.map((n,i)=>[n+' + dây nâu',IMG.combo[i],i+4])].map(x=>`<button type="button" class="bset" data-bj="${x[2]}" aria-pressed="${x[2]===j}"><img src="${x[1]}" alt="">${x[0]}</button>`).join('');
+  $('bSets').innerHTML=[...M.map((n,i)=>[n+' + dây đen',IMG.comboD[i],i]),...M.map((n,i)=>[n+' + dây nâu',IMG.combo[i],i+4])].filter(x=>conBo(x[2]%4,x[2]<4?4:5)>0).map(x=>`<button type="button" class="bset" data-bj="${x[2]}" aria-pressed="${x[2]===j}"><img src="${x[1]}" alt="">${x[0]}</button>`).join('')||'<p style="padding:16px;font-weight:600">Cả bộ tạm hết hàng</p>';
 };
-document.addEventListener('click',e=>{const a=e.target.closest('[data-bj]');if(a){const j=+a.dataset.bj;bs.m=j%4;bs.k=j<4?4:5;bRender();g2(j)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-bj]');if(a){const j=+a.dataset.bj;bs.m=j%4;bs.k=j<4?4:5;bRender();g2([...t2.children].findIndex(x=>+x.dataset.j===j))}});
 $('buyCombo').onclick=()=>open('bo');
 const t2=$('track2');
 const AL2=[...M.map(n=>'Bộ '+n+' + dây B8 đen'),...M.map(n=>'Bộ '+n+' + dây B8 nâu'),'Các mẫu mặt khóa','Thông tin dây lưng B8 đen','Thông tin dây lưng B8 nâu'];
-t2.innerHTML=[...IMG.comboD,...IMG.combo,IMG.hero,IMG.info[0],IMG.info[1]].map((s,i)=>`<div class="slide"><img src="${s}" alt="${AL2[i]}"${i?' loading="lazy"':''}></div>`).join('');
+t2.innerHTML=[...IMG.comboD,...IMG.combo,IMG.hero,IMG.info[0],IMG.info[1]].map((s,i)=>`<div class="slide" data-j="${i}"><img src="${s}" alt="${AL2[i]}"${i?' loading="lazy"':''}></div>`).join('');
 const g2=i=>{const n=t2.children.length;t2.scrollTo({left:((i+n)%n)*t2.clientWidth,behavior:'smooth'})};
 const cur2=()=>Math.round(t2.scrollLeft/t2.clientWidth);
 t2.addEventListener('scroll',()=>{$('count2').textContent=(cur2()+1)+'/'+t2.children.length},{passive:true});
 $('prev2').onclick=()=>g2(cur2()-1);$('next2').onclick=()=>g2(cur2()+1);
 $('tImgF').src=IMG.v[0];$('tImgB').src=IMG.bt[0];
+// khoá nút mua khi hết sạch hàng của phần đang xem
+const khoa=()=>{const ok=view==='bo'?conCaBo():conMat();$('buyBtn').disabled=$('cartBtn').disabled=!ok;$('openPick').disabled=!conMat();$('buyCombo').disabled=!conCaBo();if(!ok)$('buySub').textContent='Tạm hết hàng'};
 const showView=()=>{view=/^#(ca-bo|l05cb8l)$/i.test(location.hash)?'bo':'face';try{fbq('track','ViewContent',{content_name:view==='bo'?'ca-bo':'mat-khoa',currency:'VND'})}catch(e){}$('p1').hidden=view==='bo';$('p2').hidden=view!=='bo';
-  $('buySub').textContent=view==='bo'?'Cả bộ · 199.000₫':'1 sản phẩm · ship 20.000₫';$('buyBtn').firstChild.textContent=view==='bo'?'Mua cả bộ':'Mua ngay';window.scrollTo({top:0})};
+  $('buySub').textContent=view==='bo'?'Cả bộ · 199.000₫':'1 sản phẩm · ship 20.000₫';$('buyBtn').firstChild.textContent=view==='bo'?'Mua cả bộ':'Mua ngay';khoa();window.scrollTo({top:0})};
 $('goBo').onclick=()=>{location.hash='L05CB8L'};$('backP1').onclick=()=>{location.hash='mat-khoa'};
 window.addEventListener('hashchange',showView);
 showView();
 bRender();
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;
 $('chatBtn').onclick=$('shopBtn').onclick=$('backBtn').onclick=()=>window.scrollTo({top:0});
+
+// Tồn kho tự động theo Sapo: mẫu hết thì ẩn. Không lấy được tồn thì vẫn bán bình thường.
+const tenMau=sku=>{const i=SKU.indexOf(sku);if(i>=0)return IT[i].n;const m=SKU.findIndex((s,k)=>k<4&&sku.startsWith(s+'.'));return m<0?'Mẫu này':'Bộ '+M[m]+(sku.endsWith(SKU[4])?' + dây đen':' + dây nâu')};
+const nhanTon=ton=>{
+  Object.assign(L,ton);
+  if(mode==='face')st.q=st.q.map((q,i)=>Math.min(q,con(i)));else if(conBo(bs.m,bs.k)<1)st.q=[0,0,0,0,0,0];
+  [...track.children].forEach(x=>{if(+x.dataset.m>=0&&con(+x.dataset.m)<1)x.remove()});
+  [...t2.children].forEach(x=>{const j=+x.dataset.j;if(j<8&&conBo(j%4,j<4?4:5)<1)x.remove()});
+  if(conBo(bs.m,bs.k)<1){const j=[0,1,2,3,4,5,6,7].find(j=>conBo(j%4,j<4?4:5)>0);if(j!==undefined){bs.m=j%4;bs.k=j<4?4:5}}
+  st.i=0;track.scrollTo({left:0});t2.scrollTo({left:0});$('count').textContent='1/'+track.children.length;$('count2').textContent='1/'+t2.children.length;dots();
+  render();bRender();khoa()};
+fetch(ORDER_URL).then(r=>r.json()).then(k=>nhanTon(k.ton||{})).catch(()=>{});
 
 const normPhone=v=>{let d=v.replace(/[\s.\-()]/g,'');if(d.startsWith('+84'))d='0'+d.slice(3);else if(/^84\d{9}$/.test(d))d='0'+d.slice(2);return d};
 const okPhone=v=>/^0(3[2-9]|5[2689]|7[06-9]|8[1-9]|9\d)\d{7}$/.test(normPhone(v));
@@ -505,6 +522,7 @@ $('form').addEventListener('submit',e=>{
     fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...dh,replace}),keepalive:true})
     .then(r=>r.json()).then(kq=>{btn.disabled=false;btn.textContent='Đặt hàng';
       if(kq.dup){hoi(kq);return}
+      if(kq.het){const h=kq.het,t=tenMau(h.sku);nhanTon({[h.sku]:h.con});$('eItems').textContent=t+(h.con?' chỉ còn '+h.con+' cái, anh/chị chọn lại giúp shop nhé':' vừa hết hàng, '+(mode==='bo'?'anh/chị đóng khung này và chọn bộ khác giúp shop nhé':'anh/chị chọn mẫu khác giúp shop nhé'));sheet.scrollTop=0;return}
       if(!kq.ok)throw kq;
       if(!kq.replaced){try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:lines.reduce((a,l)=>a+l.qty,0)})}catch(e){}}
       fin()}).catch(loi)};

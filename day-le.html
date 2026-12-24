@@ -283,6 +283,7 @@ if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math
 const track=$('track');
 track.innerHTML=GAL.map((g,i)=>`<div class="slide"><img src="${g[0]}" alt="${g[1]}"${i?' loading="lazy"':''}></div>`).join('');
 const go=i=>{const n=track.children.length;st.i=(i+n)%n;track.scrollTo({left:st.i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const goImg=(...a)=>{const k=GAL.findIndex(g=>a.includes(g[0]));if(k>=0)go(k)};
 const dots=()=>{$('dots').innerHTML=GAL.map((_,k)=>`<i class="${k===st.i?'on':''}"></i>`).join('')};dots();
 track.addEventListener('scroll',()=>{st.i=Math.round(track.scrollLeft/track.clientWidth);$('count').textContent=(st.i+1)+'/'+GAL.length;dots()},{passive:true});
 $('count').textContent='1/'+GAL.length;
@@ -295,8 +296,10 @@ const count=()=>st.q.reduce((a,b)=>a+b,0);
 const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=P.free||!n?0:P.ship;return{n,sub,ship,tot:sub+ship}};
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
+  if(!IT.length){['sets','items','kinds','kindNote','hint','pickedName'].forEach(k=>{if($(k))$(k).innerHTML=''});$('grid').innerHTML='<p style="padding:16px;font-weight:600">Sản phẩm tạm hết hàng</p>';$('buySub').textContent='Tạm hết hàng';$('buyBtn').disabled=$('openPick').disabled=true;close();return}
+  if(!IT.some(it=>it.k===st.k))st.k=IT[0].k;
   const c=calc();
-    $('kinds').innerHTML=KINDS.map(K=>`<button type="button" class="kind" data-k="${K.k}" aria-pressed="${st.k===K.k}">${K.img?`<img src="${K.img}" alt="Bụng ${K.t}">`:'<div class="noimg">chờ ảnh</div>'}<b>${K.t}</b><span>${K.h}</span></button>`).join('');
+    $('kinds').innerHTML=KINDS.filter(K=>IT.some(it=>it.k===K.k)).map(K=>`<button type="button" class="kind" data-k="${K.k}" aria-pressed="${st.k===K.k}">${K.img?`<img src="${K.img}" alt="Bụng ${K.t}">`:'<div class="noimg">chờ ảnh</div>'}<b>${K.t}</b><span>${K.h}</span></button>`).join('');
     $('kindNote').innerHTML=KINDS.find(K=>K.k===st.k).note;
     $('grid').innerHTML=GROUPS.filter(([g])=>IT.some(it=>it.k===st.k&&it.g===g)).map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g||it.k!==st.k?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div></button>${stp(i)}</div>`).join('')).join('');
   $('items').innerHTML=IT.map((it,i)=>!st.q[i]?'':`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)} <s style="color:var(--mute);font-weight:400;font-size:12px">${vnd(it.o)}</s></span></div>${stp(i)}</div>`).join('');
@@ -310,8 +313,8 @@ const render=()=>{
 };
 document.addEventListener('click',e=>{
   const k=e.target.closest('[data-k]');if(k){st.k=k.dataset.k;render();return}
-  const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,st.q[i]+ +b.dataset.d));render();return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;if(count()<=1){st.q=Z();st.q[i]=1}else st.q[i]=Math.min(20,st.q[i]+1);go(IT[i].b+1);render();return}
+  const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,IT[i].left??20,st.q[i]+ +b.dataset.d));render();return}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add;if(count()<=1){st.q=Z();st.q[i]=1}else st.q[i]=Math.min(20,IT[i].left??20,st.q[i]+1);goImg(IT[i].img);render();return}
   
 });
 render();
@@ -324,6 +327,20 @@ $('close').onclick=close;dim.onclick=close;$('again').onclick=close;
 $('topBtn').onclick=()=>window.scrollTo({top:0});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 try{fbq('track','ViewContent',{content_name:PAGE,currency:'VND'})}catch(e){}
+
+// Tồn kho tự động theo Sapo: mẫu hết thì ẩn. Không lấy được tồn, hoặc mã không có trên Sapo, thì vẫn bán bình thường.
+const tonCua=(ton,sku)=>{const a=sku.split('+').map(s=>ton[s]??ton[s.replace(/-DL$/,'')]).filter(v=>v!==undefined);return a.length?Math.min(...a):undefined};
+const tenMau=sku=>{const it=IT.find(x=>x.sku.replace(/-DL$/,'').split('+').includes(sku.replace(/-DL$/,'')));return it?it.n:'Mẫu này'};
+const nhanTon=ton=>{
+  IT.forEach((it,i)=>{const v=tonCua(ton,it.sku);if(v!==undefined){it.left=v;st.q[i]=Math.min(st.q[i],v)}});
+  const het=IT.filter(it=>it.left===0);
+  if(het.length){
+    het.forEach(it=>{const i=IT.indexOf(it);IT.splice(i,1);st.q.splice(i,1)});
+    het.forEach(it=>{if(IT.some(x=>x.img===it.img))return;const k=GAL.findIndex(g=>g[0]===it.img);if(k>=0){GAL.splice(k,1);track.children[k].remove()}});
+    st.i=0;track.scrollTo({left:0});$('count').textContent='1/'+GAL.length;dots();
+  }
+  render()};
+fetch(ORDER_URL).then(r=>r.json()).then(k=>nhanTon(k.ton||{})).catch(()=>{});
 
 const normPhone=v=>{let d=v.replace(/[\s.\-()]/g,'');if(d.startsWith('+84'))d='0'+d.slice(3);else if(/^84\d{9}$/.test(d))d='0'+d.slice(2);return d};
 const okPhone=v=>/^0(3[2-9]|5[2689]|7[06-9]|8[1-9]|9\d)\d{7}$/.test(normPhone(v));
@@ -366,6 +383,7 @@ $('form').addEventListener('submit',e=>{
     fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...dh,replace}),keepalive:true})
     .then(r=>r.json()).then(kq=>{btn.disabled=false;btn.textContent='Đặt hàng';
       if(kq.dup){hoi(kq);return}
+      if(kq.het){const h=kq.het,t=tenMau(h.sku);nhanTon({[h.sku]:h.con});$('eItems').textContent=t+(h.con?' chỉ còn '+h.con+' cái, anh/chị chọn lại giúp shop nhé':' vừa hết hàng, anh/chị chọn mẫu khác giúp shop nhé');sheet.scrollTop=0;return}
       if(!kq.ok)throw kq;
       if(!kq.replaced){try{fbq('track','Purchase',{value:c.tot,currency:'VND',content_ids:lines.map(l=>l.sku),content_type:'product',num_items:c.n})}catch(e){}}
       fin()}).catch(loi)};
