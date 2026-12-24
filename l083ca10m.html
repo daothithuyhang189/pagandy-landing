@@ -238,7 +238,7 @@ fbq('track', 'PageView');
 const P={each:69000,old:0,ship:20000,free:2}; // cả bộ hoặc từ 2 dây miễn ship, 1 dây ship 20k
 const PAGE='L083CA10M';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
-// SKU kiểu chị chốt: L083C.<khóa>.A10M.DE (đen) / .NA (nâu). Cả bộ = 2 SKU nối bằng dấu +
+// SKU chị chốt 24/12: dây đen viền đen = L083C.<khóa>.A10M.DE, dây nâu viền vàng = L083V.<khóa>.A10M.NA. Cả bộ = 2 SKU nối bằng dấu +
 const BO=[
  {k:1,d:'AA Fashion',n:'PG',dc:'AA',nc:'PG'},
  {k:2,d:'PG',n:'GK',dc:'PG',nc:'GK'},
@@ -249,10 +249,10 @@ const IT=[];
 const SINGLES=[];
 BO.forEach(b=>{
  SINGLES.push({c:'đen',kh:b.d,sku:'L083C.'+b.dc+'.A10M.DE',img:'img/bo2_b'+b.k+'_den.jpg'});
- SINGLES.push({c:'nâu',kh:b.n,sku:'L083C.'+b.nc+'.A10M.NA',img:'img/bo2_b'+b.k+'_nau.jpg'});
+ SINGLES.push({c:'nâu',kh:b.n,sku:'L083V.'+b.nc+'.A10M.NA',img:'img/bo2_b'+b.k+'_nau.jpg'});
 });
 SINGLES.forEach((x,i)=>IT.push({g:'le',gi:i,sku:x.sku,p:69000,img:x.img,s:'Mặt khóa '+x.kh+' + dây '+x.c,n:'Mặt khóa '+x.kh+' + dây '+x.c}));
-BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083C.'+b.dc+'.A10M.DE+L083C.'+b.nc+'.A10M.NA',p:120000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
+BO.forEach((b,j)=>IT.push({g:'bo',gi:8+j,sku:'L083C.'+b.dc+'.A10M.DE+L083V.'+b.nc+'.A10M.NA',p:120000,img:'img/bo2_b'+b.k+'.jpg',s:'Bộ '+b.k,n:'Bộ '+b.k+' (2 dây: đen + nâu)'}));
 const GROUPS=[['bo','Bộ có sẵn (1 đen + 1 nâu) · 120.000₫'],['le','Dây lẻ tự chọn · 69.000₫/dây']];
 const GAL=[
  ['img/l083m_1.jpg','Thắt lưng nam L083CA10M dây đen, thông tin sản phẩm'],
