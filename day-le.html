@@ -382,6 +382,7 @@ $('form').addEventListener('submit',e=>{
   const gui=replace=>{btn.disabled=true;btn.textContent='Đang gửi đơn...';
     fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...dh,replace}),keepalive:true})
     .then(r=>r.json()).then(kq=>{btn.disabled=false;btn.textContent='Đặt hàng';
+      if(kq.dangGiao){$('eItems').textContent='Số điện thoại này đang có đơn chưa giao xong. Anh/chị vui lòng chờ nhận hàng rồi đặt tiếp giúp shop nhé.';sheet.scrollTop=0;return}
       if(kq.chan){$('eItems').textContent='Rất tiếc, shop không nhận được đơn từ số điện thoại này. Anh/chị vui lòng liên hệ shop nếu có nhầm lẫn.';sheet.scrollTop=0;return}
       if(kq.dup){hoi(kq);return}
       if(kq.het){const h=kq.het,t=tenMau(h.sku);nhanTon({[h.sku]:h.con});$('eItems').textContent=t+(h.con?' chỉ còn '+h.con+' cái, anh/chị chọn lại giúp shop nhé':' vừa hết hàng, anh/chị chọn mẫu khác giúp shop nhé');sheet.scrollTop=0;return}
