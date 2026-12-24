@@ -8,7 +8,7 @@
 <meta name="description" content="Thắt lưng nam da bò sáp KU40.B9 và da trâu KU40.B8, đầu khóa kim đồng nguyên chất. Màu đen, nâu, bò. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="Thắt lưng nam da bò sáp, da trâu, đầu khóa kim đồng nguyên chất KU40">
 <meta property="og:description" content="Da bò sáp hoặc da trâu nguyên miếng, khóa kim đồng nguyên chất. Miễn phí vận chuyển, thanh toán khi nhận hàng.">
-<meta property="og:image" content="img/ku40_hero.jpg">
+<meta property="og:image" content="img/ku40_banner.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
 *{box-sizing:border-box;min-width:0}
@@ -251,8 +251,7 @@ const IT=[
  {g:'B8',c:'nâu',sku:'KU40.1.B8.NA',p:245000,o:300000,img:'img/ku40b8_na.jpg'}
 ].map(it=>({...it,s:'Màu '+it.c,n:'Thắt lưng '+(it.g==='B8'?'da trâu KU40':it.g==='K11'?'da bò sáp khóa vuông K11':'da bò sáp KU40')+', màu '+it.c}));
 const GROUPS=[['B9','Da bò sáp (KU40.B9)'],['K11','Da bò sáp, khóa vuông (K11.B9)'],['B8','Da trâu (KU40.B8)']];
-const gi=g=>IT.filter(it=>it.g===g).map(it=>[it.img,it.n]);
-const GAL=[['img/ku40_hero.jpg','Thắt lưng da bò sáp khóa kim đồng KU40.B9'],['img/ku40_3mau.jpg','Da bò sáp 3 màu đen, bò, nâu'],...gi('B9'),['img/g_b9_de.jpg','Dây da bò sáp màu đen dựng đứng'],['img/g_b9_na.jpg','Dây da bò sáp màu nâu dựng đứng'],['img/g_b9_bo.jpg','Dây da bò sáp màu bò dựng đứng'],['img/g_b9_de_cb.jpg','Dây da bò sáp màu đen, cuộn tròn'],['img/g_b9_na_cb.jpg','Dây da bò sáp màu nâu, cuộn tròn'],['img/g_b9_bo_cb.jpg','Dây da bò sáp màu bò, cuộn tròn'],['img/g_b9_deo.jpg','Dây da bò sáp màu bò, người đeo'],['img/ku40_bo2.jpg','Da bò sáp màu bò'],['img/ku40_de2.jpg','Da bò sáp màu đen'],['img/ku40_mau.jpg','Mặt da bò sáp 3 màu'],...gi('K11'),['img/g_k11_deo_bo.jpg','K11.B9 màu bò, người đeo'],['img/g_k11_deo_de.jpg','K11.B9 màu đen, người đeo'],['img/k11b9_3mau.jpg','Thắt lưng da bò sáp khóa vuông K11.B9, 3 màu'],['img/k11b9_de2.jpg','K11.B9 màu đen, nhìn nghiêng'],['img/k11b9_bo2.jpg','K11.B9 màu bò, nhìn nghiêng'],['img/ku40b8_hero.jpg','Thắt lưng da trâu KU40.B8 đen và nâu'],...gi('B8'),['img/ku40b8_de2.jpg','Da trâu màu đen'],['img/ku40b8_na2.jpg','Da trâu màu nâu'],['img/ku40b8_de3.jpg','Da trâu màu đen, mặt bên']];
+const GAL=[['img/ku40_banner.jpg','Thắt lưng da bò sáp nguyên miếng, khóa đồng nguyên chất'],['img/ku40_hero.jpg','Thắt lưng da bò sáp khóa kim đồng KU40.B9, đen và bò'],['img/g_b9_de.jpg','Dây da bò sáp màu đen dựng đứng'],['img/g_b9_bo_cb.jpg','Dây da bò sáp màu bò, cuộn tròn'],['img/g_b9_deo.jpg','Dây da bò sáp màu bò, người đeo'],['img/k11b9_3mau.jpg','Thắt lưng da bò sáp khóa vuông K11.B9, 3 màu'],['img/g_k11_deo_bo.jpg','K11.B9 màu bò, người đeo'],['img/ku40b8_hero.jpg','Thắt lưng da trâu KU40.B8 đen và nâu'],['img/ku40b8_de2.jpg','Da trâu màu đen']];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
