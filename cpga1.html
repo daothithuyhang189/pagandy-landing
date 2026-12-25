@@ -8,7 +8,7 @@
 <meta name="description" content="Thắt lưng nam mặt khóa rồng PG mạ bạc hoặc vàng, dây caro xanh, caro nâu, caro trắng, đen, nâu. Mua 2 chiếc miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="CPG.A1 - Thắt lưng nam mặt rồng PG, dây caro và dây trơn">
 <meta property="og:description" content="Chọn mặt khóa rồng bạc hoặc vàng, rồi chọn màu dây. Mua 2 chiếc miễn phí vận chuyển.">
-<meta property="og:image" content="img/cpga1_g2.jpg">
+<meta property="og:image" content="img/cpga1_khoa_11t.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
 *{box-sizing:border-box;min-width:0}
@@ -63,7 +63,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute)}
 .gh{grid-column:1/-1;font-weight:700;font-size:16px;padding:6px 0 0;border-top:1px solid var(--line);margin-top:4px}
 .gh:first-child{border:0;margin:0;padding:0}
 .tile{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);position:relative}
-.tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
 .tile .lb{padding:6px 10px 0;font-weight:600}
 .tile .lb span{display:block;color:var(--hot);font-size:14px}
 .tile[aria-pressed=true]{border-color:var(--hot);background:var(--soft)}
@@ -246,14 +246,14 @@ const PAGE='CPG.A1';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 // mặt khóa (b) x màu dây (c). SKU = mặt.màu, ví dụ CPG11T.A1.1 (A1.1 xanh, A1.2 nâu caro, A1.3 trắng, A1.7 đen, A1.8 nâu)
 const BK=[
- {k:'CPG11T',t:'Mặt rồng bạc',d:'CPG11T',img:'img/cpga1_khoa_rong_bac.jpg',pic:'11t'},
- {k:'CPG11V',t:'Mặt rồng vàng',d:'CPG11V',img:'img/cpga1_khoa_rong_vang.jpg',pic:'11v'},
+ {k:'CPG11T',t:'Mặt rồng bạc',d:'CPG11T',img:'img/cpga1_khoa_11t.jpg',pic:'11t'},
+ {k:'CPG11V',t:'Mặt rồng vàng',d:'CPG11V',img:'img/cpga1_khoa_11v.jpg',pic:'11v'},
  {k:'CPG7T',t:'Mặt FG đính đá bạc',d:'CPG7T',img:'img/cpga1_khoa_7t.jpg',pic:'7t'},
  {k:'CPG7V',t:'Mặt FG đính đá vàng hồng',d:'CPG7V',img:'img/cpga1_khoa_7v.jpg',pic:'7v'}];
 const CL=[{k:'A1.1',t:'Caro xanh',n:'xanh'},{k:'A1.2',t:'Caro nâu',n:'nau_caro'},{k:'A1.3',t:'Caro trắng',n:'trang'},{k:'A1.7',t:'Dây đen',n:'den'},{k:'A1.8',t:'Dây nâu',n:'nau'}];
 const NO=['CPG11T.A1.3'];
 const IT=[];BK.forEach(b=>CL.forEach(c=>{if(NO.includes(b.k+'.'+c.k))return;IT.push({b:b.k,c:c.k,sku:b.k+'.'+c.k,p:P.each,img:'img/cpga1_'+b.pic+'_'+c.n+'.jpg',s:c.t,n:b.t+' ('+b.d+'), '+c.t.toLowerCase()})}));
-const GAL=[['img/cpga1_g2.jpg','Mặt rồng bạc CPG11T'],['img/cpga1_g1.jpg','Thắt lưng nam mặt rồng PG các màu dây'],['img/cpga1_11v_trang.jpg','Mặt rồng vàng, dây caro trắng'],['img/cpga1_11v_xanh.jpg','Mặt rồng vàng, dây caro xanh'],['img/cpga1_11t_xanh.jpg','Mặt rồng bạc, dây caro xanh'],['img/cpga1_11t_den.jpg','Mặt rồng bạc, dây đen'],['img/cpga1_11v_den.jpg','Mặt rồng vàng, dây đen'],['img/cpga1_7t_xanh.jpg','Mặt FG đính đá bạc, dây caro xanh'],['img/cpga1_7v_den.jpg','Mặt FG đính đá vàng hồng, dây đen']];
+const GAL=[['img/cpga1_khoa_11t.jpg','Mặt rồng bạc CPG11T'],['img/cpga1_11v_trang.jpg','Mặt rồng vàng, dây caro trắng'],['img/cpga1_11v_xanh.jpg','Mặt rồng vàng, dây caro xanh'],['img/cpga1_11t_xanh.jpg','Mặt rồng bạc, dây caro xanh'],['img/cpga1_khoa_11v.jpg','Mặt rồng vàng CPG11V'],['img/cpga1_11t_den.jpg','Mặt rồng bạc, dây đen'],['img/cpga1_11v_den.jpg','Mặt rồng vàng, dây đen'],['img/cpga1_7t_xanh.jpg','Mặt FG đính đá bạc, dây caro xanh'],['img/cpga1_7v_den.jpg','Mặt FG đính đá vàng hồng, dây đen']];
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
