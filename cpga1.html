@@ -245,12 +245,13 @@ const PAGE='CPG.A1';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 // mặt khóa (b) x màu dây (c). SKU = mặt.màu, ví dụ CPG11T.A1.1 (A1.1 xanh, A1.2 nâu caro, A1.3 trắng, A1.7 đen, A1.8 nâu)
 const BK=[
- {k:'CPG11T',t:'Mặt rồng bạc',d:'CPG11T',img:'img/cpga1_g2.jpg'},
- {k:'CPG11V',t:'Mặt rồng vàng',d:'CPG11V',img:'img/cpga1_khoa_rong_vang.jpg'},
+ {k:'CPG11T',t:'Mặt rồng bạc',d:'CPG11T',img:'img/cpga1_g2.jpg',pic:'11t'},
+ {k:'CPG11V',t:'Mặt rồng vàng',d:'CPG11V',img:'img/cpga1_khoa_rong_vang.jpg',pic:'11v'},
  {k:'CPG7T',t:'Mặt FG đính đá bạc',d:'CPG7T',img:'img/cpga1_khoa_7t.jpg',pic:'7t'},
  {k:'CPG7V',t:'Mặt FG đính đá vàng hồng',d:'CPG7V',img:'img/cpga1_khoa_7v.jpg',pic:'7v'}];
-const CL=[{k:'A1.1',t:'Caro xanh',n:'xanh',img:'img/cpga1_s_xanh.jpg'},{k:'A1.2',t:'Caro nâu',n:'nau_caro',img:'img/cpga1_s_nau_caro.jpg'},{k:'A1.3',t:'Caro trắng',n:'trang',img:'img/cpga1_s_trang.jpg'},{k:'A1.7',t:'Dây đen',n:'den',img:'img/cpga1_s_den.jpg'},{k:'A1.8',t:'Dây nâu',n:'nau',img:'img/cpga1_s_nau.jpg'}];
-const IT=[];BK.forEach(b=>CL.forEach(c=>IT.push({b:b.k,c:c.k,sku:b.k+'.'+c.k,p:P.each,img:b.pic?'img/cpga1_'+b.pic+'_'+c.n+'.jpg':c.img,s:c.t,n:b.t+' ('+b.d+'), '+c.t.toLowerCase()})));
+const CL=[{k:'A1.1',t:'Caro xanh',n:'xanh'},{k:'A1.2',t:'Caro nâu',n:'nau_caro'},{k:'A1.3',t:'Caro trắng',n:'trang'},{k:'A1.7',t:'Dây đen',n:'den'},{k:'A1.8',t:'Dây nâu',n:'nau'}];
+const NO=['CPG11T.A1.3'];
+const IT=[];BK.forEach(b=>CL.forEach(c=>{if(NO.includes(b.k+'.'+c.k))return;IT.push({b:b.k,c:c.k,sku:b.k+'.'+c.k,p:P.each,img:'img/cpga1_'+b.pic+'_'+c.n+'.jpg',s:c.t,n:b.t+' ('+b.d+'), '+c.t.toLowerCase()})}));
 const GAL=[1,2,3,4,5,6,7,8,9].map(i=>['img/cpga1_g'+i+'.jpg','Thắt lưng nam mặt rồng PG, ảnh '+i]);
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
