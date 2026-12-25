@@ -8,7 +8,7 @@
 <meta name="description" content="Thắt lưng nam mặt khóa rồng PG mạ bạc hoặc vàng, dây caro xanh, caro nâu, caro trắng, đen, nâu. Mua 2 chiếc miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="CPG.A1 - Thắt lưng nam mặt rồng PG, dây caro và dây trơn">
 <meta property="og:description" content="Chọn mặt khóa rồng bạc hoặc vàng, rồi chọn màu dây. Mua 2 chiếc miễn phí vận chuyển.">
-<meta property="og:image" content="img/cpga1_g1.jpg">
+<meta property="og:image" content="img/cpga1_g2.jpg">
 <style>
 :root{color-scheme:light;--bg:#f1f1f2;--card:#fff;--ink:#161823;--mute:#76767c;--line:#ececee;--hot:#f0305a;--soft:#fff0f3;--teal:#0b8f87;--tealbg:#e7f8f6;--star:#fcb415}
 *{box-sizing:border-box;min-width:0}
@@ -253,7 +253,7 @@ const BK=[
 const CL=[{k:'A1.1',t:'Caro xanh',n:'xanh'},{k:'A1.2',t:'Caro nâu',n:'nau_caro'},{k:'A1.3',t:'Caro trắng',n:'trang'},{k:'A1.7',t:'Dây đen',n:'den'},{k:'A1.8',t:'Dây nâu',n:'nau'}];
 const NO=['CPG11T.A1.3'];
 const IT=[];BK.forEach(b=>CL.forEach(c=>{if(NO.includes(b.k+'.'+c.k))return;IT.push({b:b.k,c:c.k,sku:b.k+'.'+c.k,p:P.each,img:'img/cpga1_'+b.pic+'_'+c.n+'.jpg',s:c.t,n:b.t+' ('+b.d+'), '+c.t.toLowerCase()})}));
-const GAL=[1,2,3,4,5,6,7,8,9].map(i=>['img/cpga1_g'+i+'.jpg','Thắt lưng nam mặt rồng PG, ảnh '+i]);
+const GAL=[2,1,3,4,5,6,7,8,9].map(i=>['img/cpga1_g'+i+'.jpg','Thắt lưng nam mặt rồng PG, ảnh '+i]);
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
