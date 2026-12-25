@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thắt lưng nam mặt rồng PG, dây caro và dây trơn | Pagandy Leather</title>
+<title>CPG.A1 - Thắt lưng nam mặt rồng PG, dây caro và dây trơn | Pagandy Leather</title>
 <meta name="description" content="Thắt lưng nam mặt khóa rồng PG mạ bạc hoặc vàng, dây caro xanh, caro nâu, caro trắng, đen, nâu. Mua 2 chiếc miễn phí vận chuyển, thanh toán khi nhận hàng.">
-<meta property="og:title" content="Thắt lưng nam mặt rồng PG, dây caro và dây trơn">
+<meta property="og:title" content="CPG.A1 - Thắt lưng nam mặt rồng PG, dây caro và dây trơn">
 <meta property="og:description" content="Chọn mặt khóa rồng bạc hoặc vàng, rồi chọn màu dây. Mua 2 chiếc miễn phí vận chuyển.">
 <meta property="og:image" content="img/cpga1_g1.jpg">
 <style>
@@ -144,7 +144,7 @@ fbq('track', 'PageView');
 
 <section>
   <div class="pr"><span class="off" id="pOff"></span><span class="now"><b id="pNow"></b>₫</span><span class="old" id="pOld"></span></div>
-  <h1>Thắt lưng nam mặt rồng PG, dây caro xanh, caro nâu, caro trắng, đen, nâu</h1>
+  <h1>CPG.A1 - Thắt lưng nam mặt rồng PG, dây caro xanh, caro nâu, caro trắng, đen, nâu</h1>
   <div class="ln" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
     <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 chiếc</span></div></div>
 </section>
@@ -167,7 +167,7 @@ fbq('track', 'PageView');
 
 <section>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 chiếc</span><div class="mute">Mua 1 chiếc phí ship 20.000₫. Giao 3–5 ngày</div></div></div>
+    <div class="grow"><span class="fs">Miễn phí vận chuyển</span><span class="tealtx">khi mua từ 2 chiếc</span><div class="mute">Mua 1 chiếc 69.000₫ (ship 20.000₫), mua 2 chiếc chỉ 120.000₫. Giao 3–5 ngày</div></div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
     <div class="grow">Được xem hàng khi nhận · Thanh toán khi nhận hàng (COD)</div></div>
   <button class="ln" id="openPick"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
@@ -240,7 +240,8 @@ fbq('track', 'PageView');
 <script>
 {
 // ===== Cài đặt trang (sửa giá ở đây) =====
-const P={each:69000,old:69000,ship:20000,free:2};
+const P={each:69000,old:69000,pair:120000,ship:20000,free:2};
+const subOf=n=>Math.floor(n/2)*P.pair+(n%2)*P.each;
 const PAGE='CPG.A1';
 const ORDER_URL='https://script.google.com/macros/s/AKfycbwu8PBjfx1Y7menRDTh6fmp35azArSD2oz3tg04TRJaSxEz4_LTZYQpk-uZ2nHnIWMxFw/exec';
 // mặt khóa (b) x màu dây (c). SKU = mặt.màu, ví dụ CPG11T.A1.1 (A1.1 xanh, A1.2 nâu caro, A1.3 trắng, A1.7 đen, A1.8 nâu)
@@ -275,12 +276,12 @@ setInterval(()=>{if(document.hidden||Date.now()<pauseUntil||$('sheet').classList
 
 const count=()=>st.q.reduce((a,b)=>a+b,0);
 let want=0; // khách bấm Mua 1/2 cái trước khi chọn mẫu
-const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=P.free||!n?0:P.ship;return{n,sub,ship,tot:sub+ship}};
+const calc=()=>{const n=count(),sub=subOf(n),ship=n>=P.free||!n?0:P.ship;return{n,sub,ship,tot:sub+ship}};
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
   if(!IT.length){['sets','items','kinds','kindNote','hint','pickedName'].forEach(k=>{if($(k))$(k).innerHTML=''});$('grid').innerHTML='<p style="padding:16px;font-weight:600">Sản phẩm tạm hết hàng</p>';$('buySub').textContent='Tạm hết hàng';$('buyBtn').disabled=$('openPick').disabled=true;close();return}
   const c=calc();
-  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${(c.n||want)===n}"><b>Mua ${n} chiếc</b><span class="pp">${vnd(n*P.each)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
+  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${(c.n||want)===n}"><b>Mua ${n} chiếc</b><span class="pp">${vnd(subOf(n))}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
   $('bks').innerHTML=BK.map(b=>`<button type="button" class="tile" data-bk="${b.k}" aria-pressed="${st.b===b.k}" style="text-align:left"><img src="${b.img}" alt="${b.t}"><div class="lb">${b.t}<span>${b.d}</span></div></button>`).join('');
   $('pickedBk').textContent=BK.find(b=>b.k===st.b).t;
   $('grid').innerHTML=IT.map((it,i)=>it.b!==st.b?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)}</span></div></button>${stp(i)}</div>`).join('');
