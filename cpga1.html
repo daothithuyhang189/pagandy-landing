@@ -253,7 +253,7 @@ const BK=[
 const CL=[{k:'A1.1',t:'Caro xanh',n:'xanh'},{k:'A1.2',t:'Caro nâu',n:'nau_caro'},{k:'A1.3',t:'Caro trắng',n:'trang'},{k:'A1.7',t:'Dây đen',n:'den'},{k:'A1.8',t:'Dây nâu',n:'nau'}];
 const NO=['CPG11T.A1.3'];
 const IT=[];BK.forEach(b=>CL.forEach(c=>{if(NO.includes(b.k+'.'+c.k))return;IT.push({b:b.k,c:c.k,sku:b.k+'.'+c.k,p:P.each,img:'img/cpga1_'+b.pic+'_'+c.n+'.jpg',s:c.t,n:b.t+' ('+b.d+'), '+c.t.toLowerCase()})}));
-const GAL=[1,2,3,4,5].map(i=>['img/cpga1_g'+i+'.jpg','Thắt lưng nam mặt rồng PG, ảnh '+i]).concat([['img/cpga1_kh_11v.jpg','Khách đeo mặt rồng vàng CPG11V'],['img/cpga1_kh_11t.jpg','Khách đeo mặt rồng bạc CPG11T'],['img/cpga1_kh_7t.jpg','Khách đeo mặt FG bạc CPG7T'],['img/cpga1_kh_7v.jpg','Khách đeo mặt FG vàng hồng CPG7V']]);
+const GAL=[1,2,3,4,5,6,7,8,9].map(i=>['img/cpga1_g'+i+'.jpg','Thắt lưng nam mặt rồng PG, ảnh '+i]);
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
