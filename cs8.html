@@ -27,6 +27,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;background:#fff}
+.slide{position:relative}
+.mh{position:absolute;left:10px;top:10px;background:#0009;color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
 .slide img{display:block;width:100%;height:100%;object-fit:contain}
 .nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#0006;color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;padding-bottom:4px}
 .prev{left:8px}.next{right:8px}
@@ -254,7 +256,7 @@ const IT=[
  {g:'nau',c:'nâu',sku:'CS8.10.N',p:159000,img:'img/cs8_10n.jpg'}
 ].map(it=>({...it,s:'Mẫu '+it.sku.split('.')[1]+' · dây '+it.c,n:'Thắt lưng CS8 mẫu '+it.sku.split('.')[1]+', dây '+it.c}));
 const GROUPS=[['den','Dây màu đen'],['nau','Dây màu nâu, khóa vàng']];
-const GAL=[1,2,3,4,5,6,7,8,9].map(i=>['img/cs8_bia'+i+'.jpg','Thắt lưng nam vân cá sấu CS8 '+i]);
+const GAL=[1,2,3,4,5,6,7,8,9].map(i=>['img/cs8_bia'+i+'.jpg','Thắt lưng nam vân cá sấu CS8 '+i,i>=4&&i<=8]);
 // ==========================================
 const vnd=n=>n.toLocaleString('vi-VN')+'₫';
 const $=id=>document.getElementById(id);
@@ -264,7 +266,7 @@ $('pNow').textContent=P.each.toLocaleString('vi-VN');
 if(P.old>P.each){$('pOld').textContent=vnd(P.old);$('pOff').textContent='-'+Math.round((1-P.each/P.old)*100)+'%'}else{$('pOld').hidden=$('pOff').hidden=true}
 
 const track=$('track');
-track.innerHTML=GAL.map((g,i)=>`<div class="slide"><img src="${g[0]}" alt="${g[1]}"${i?' loading="lazy"':''}></div>`).join('');
+track.innerHTML=GAL.map((g,i)=>`<div class="slide"><img src="${g[0]}" alt="${g[1]}"${i?' loading="lazy"':''}>${g[2]?'<span class="mh">Ảnh minh họa</span>':''}</div>`).join('');
 const go=i=>{const n=track.children.length;st.i=(i+n)%n;track.scrollTo({left:st.i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const goImg=(...a)=>{const k=GAL.findIndex(g=>a.includes(g[0]));if(k>=0)go(k)};
 const dots=()=>{$('dots').innerHTML=GAL.map((_,k)=>`<i class="${k===st.i?'on':''}"></i>`).join('')};dots();
