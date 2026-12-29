@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mặt khóa thắt lưng nam vân cá sấu T05, T06, khóa tỳ tự động | Pagandy Leather</title>
-<meta name="description" content="Mặt khóa thắt lưng nam vân cá sấu T05, T06, mặt dán da bò dập vân, khung hợp kim mạ vàng hồng, khóa tỳ tự động. Màu đen, nâu, bò. Bản 3,5cm và 4cm. Mua 2 miễn phí vận chuyển, thanh toán khi nhận hàng.">
+<meta name="description" content="Mặt khóa thắt lưng nam vân cá sấu T05, T06, mặt dán da bò dập vân, khung hợp kim mạ vàng, khóa tỳ tự động. Màu đen, nâu, bò. Bản 3,5cm và 4cm. Mua 2 miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:title" content="Mặt khóa thắt lưng nam vân cá sấu T05, T06, khóa tỳ tự động">
 <meta property="og:description" content="Mặt dán da bò dập vân, hình cá sấu mạ vàng, khóa tỳ tự động. Mua 2 miễn phí vận chuyển, thanh toán khi nhận hàng.">
 <meta property="og:image" content="img/t06_banner.jpg">
@@ -52,13 +52,6 @@ h1{font-size:17px;line-height:1.4;margin:10px 0 6px;font-weight:600}
 .warn{background:#fff6e0;color:#6b4a00;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:10px}
 h2{font-size:17px;margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 h2 small{font-size:14px;font-weight:400;color:var(--mute)}
-.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.set{border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;min-height:44px}
-.set b{display:block;font-size:16px}
-.set .pp{color:var(--hot);font-weight:700;font-size:18px}
-.set .ss{font-size:13px;color:var(--mute)}
-.set .ss.f{color:var(--teal);font-weight:600}
-.set[aria-pressed=true]{border-color:var(--hot);background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gh{grid-column:1/-1;font-weight:700;font-size:16px;padding:6px 0 0;border-top:1px solid var(--line);margin-top:4px}
 .gh:first-child{border:0;margin:0;padding:0}
@@ -151,11 +144,6 @@ fbq('track', 'PageView');
 </section>
 
 <section>
-  <h2>Chọn số lượng</h2>
-  <div class="sets" id="sets"></div>
-</section>
-
-<section>
   <h2>Chọn mẫu <small id="pickedName"></small></h2>
   <div class="warn" style="margin:0 0 12px"><b>⚠️ Đo bản dây trước khi mua</b><br>Lấy thước đo <b>chiều rộng dây lưng</b> anh/chị đang dùng:<br>• Dây <b>3,3 cm</b> → chọn <b>bản 3,5cm</b><br>• Dây <b>trên 3,5 cm đến 3,8 cm</b> → chọn <b>bản 4cm</b></div>
   <p class="mute" style="margin:-4px 0 10px;font-size:14px">Bấm vào ảnh để chọn mẫu. Muốn lấy nhiều mẫu thì bấm + ở từng mẫu.</p>
@@ -179,10 +167,10 @@ fbq('track', 'PageView');
   <h2>Mô tả sản phẩm</h2>
   <ul>
     <li>Mặt khóa dán da bò dập vân cá sấu. Mẫu T06 gắn hình con cá sấu mạ vàng, mẫu T05 mặt da trơn vân cá sấu</li>
-    <li>Khung hợp kim mạ vàng hồng, không lo han gỉ</li>
+    <li>Khung hợp kim mạ vàng, không lo han gỉ</li>
     <li>Khóa tỳ tự động, cài và tháo nhanh</li>
     <li>Bản 3,5cm: lòng trong rộng 3,5 cm, vừa dây bản 3,3 cm. T05: đen, nâu, bò. T06: đen, nâu.</li>
-    <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. T05 (mạ vàng hồng): đen, nâu, bò. T07 (mạ trắng, hình cá sấu): đen, nâu.</li>
+    <li>Bản 4cm: lòng trong rộng 3,8 cm, vừa dây bản trên 3,5 cm đến 3,8 cm. T05 (mạ vàng): đen, nâu, bò. T07 (mạ trắng, hình cá sấu): đen, nâu.</li>
   </ul>
   <img src="img/t06_thongso.jpg" alt="Thông số mặt khóa, dùng được dây bụng trơn và dây bụng có vạch kẻ" style="width:100%;border-radius:10px;margin-top:10px" loading="lazy">
 </section>
@@ -282,14 +270,11 @@ $('prev').onclick=()=>{hold();go(st.i-1)};$('next').onclick=()=>{hold();go(st.i+
 setInterval(()=>{if(document.hidden||Date.now()<pauseUntil||$('sheet').classList.contains('on'))return;go(st.i+1)},3000);
 
 const count=()=>st.q.reduce((a,b)=>a+b,0);
-let want=0; // khách bấm Mua 1/2 cái trước khi chọn mẫu
 const calc=()=>{const n=count(),sub=st.q.reduce((a,q,i)=>a+q*IT[i].p,0),ship=n>=P.free||!n?0:P.ship;return{n,sub,ship,tot:sub+ship}};
 const stp=i=>`<div class="stp"><button type="button" data-d="-1" data-i="${i}" aria-label="Bớt ${IT[i].s}">−</button><output>${st.q[i]}</output><button type="button" data-d="1" data-i="${i}" aria-label="Thêm ${IT[i].s}">+</button></div>`;
 const render=()=>{
-  if(!IT.length){['sets','items','kinds','kindNote','hint','pickedName'].forEach(k=>{if($(k))$(k).innerHTML=''});$('grid').innerHTML='<p style="padding:16px;font-weight:600">Sản phẩm tạm hết hàng</p>';$('buySub').textContent='Tạm hết hàng';$('buyBtn').disabled=$('openPick').disabled=true;close();return}
+  if(!IT.length){['items','kinds','kindNote','hint','pickedName'].forEach(k=>{if($(k))$(k).innerHTML=''});$('grid').innerHTML='<p style="padding:16px;font-weight:600">Sản phẩm tạm hết hàng</p>';$('buySub').textContent='Tạm hết hàng';$('buyBtn').disabled=$('openPick').disabled=true;close();return}
   const c=calc();
-  const k0=Math.max(0,st.q.findIndex(q=>q>0));
-  $('sets').innerHTML=[1,2].map(n=>{const fr=n>=P.free;return `<button type="button" class="set" data-set="${n}" aria-pressed="${(c.n||want)===n}"><b>Mua ${n} cái</b><span class="pp">${vnd(n*IT[k0].p)}</span><div class="ss${fr?' f':''}">${fr?'Miễn phí vận chuyển':'+ ship '+vnd(P.ship)}</div></button>`}).join('');
   $('grid').innerHTML=GROUPS.filter(([g])=>IT.some(it=>it.g===g)).map(([g,t])=>`<div class="gh">${t}</div>`+IT.map((it,i)=>it.g!==g?'':`<div class="tile" aria-pressed="${st.q[i]>0}" data-n="${st.q[i]}"><button type="button" data-add="${i}" style="display:block;width:100%;text-align:left"><img src="${it.img}" alt="${it.n}" loading="lazy"><div class="lb">${it.s}<span>${vnd(it.p)}</span></div></button>${stp(i)}</div>`).join('')).join('');
   $('items').innerHTML=IT.map((it,i)=>`<div class="irow"><img src="${it.img}" alt=""><div class="nm">${it.n}<span>${vnd(it.p)}</span></div>${stp(i)}</div>`).join('');
   $('pickedName').textContent=c.n?'Đã chọn '+c.n+' cái':'';
@@ -302,8 +287,7 @@ const render=()=>{
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;st.q[i]=Math.max(0,Math.min(20,IT[i].left??20,st.q[i]+ +b.dataset.d));render();return}
-  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||want||1;st.q=Z();st.q[i]=Math.min(n,IT[i].left??20);goImg(IT[i].img,IT[i].img.replace('t054f','t05'));render();return}
-  const s=e.target.closest('[data-set]');if(s){const n=+s.dataset.set,k=st.q.findIndex(q=>q>0);want=n;if(k>=0){st.q=Z();st.q[k]=Math.min(n,IT[k].left??20)}render()}
+  const a=e.target.closest('[data-add]');if(a){const i=+a.dataset.add,n=count()||1;st.q=Z();st.q[i]=Math.min(n,IT[i].left??20);goImg(IT[i].img,IT[i].img.replace('t054f','t05'));render();return}
 });
 render();
 
