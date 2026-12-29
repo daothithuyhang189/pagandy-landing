@@ -163,6 +163,8 @@ fbq('track', 'PageView');
     <div class="grow">Được xem hàng khi nhận · Thanh toán khi nhận hàng (COD)</div></div>
   <div class="ln"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <div class="grow">Bảo hành <b>24 tháng</b></div></div>
+  <a class="ln" href="https://m.me/1541751266125356" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>
+    <div class="grow">Cần hỗ trợ thêm? <b>Chat với shop</b> qua Messenger</div><span class="chev">›</span></a>
   <button class="ln" id="openPick"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
     <div class="grow">Đặt hàng: chọn mẫu, số lượng, nhập địa chỉ</div><span class="chev">›</span></button>
 </section>
@@ -180,7 +182,7 @@ fbq('track', 'PageView');
 </main>
 
 <nav class="bar">
-  <button class="ic" id="topBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/></svg>Cửa hàng</button>
+  <a class="ic" id="chatBtn" href="https://m.me/1541751266125356" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Chat shop</a>
   <button class="buy" id="buyBtn">Mua ngay<small id="buySub">1 sản phẩm · Miễn phí vận chuyển</small></button>
 </nav>
 
@@ -295,7 +297,7 @@ const open=()=>{render();$('form').hidden=false;$('done').hidden=true;sheet.clas
 function close(){sheet.classList.remove('on');dim.classList.remove('on');document.body.style.overflow=''}
 $('buyBtn').onclick=open;$('openPick').onclick=open;
 $('close').onclick=close;dim.onclick=close;$('again').onclick=close;
-$('topBtn').onclick=()=>window.scrollTo({top:0});
+$('chatBtn').addEventListener('click',()=>{try{fbq('track','Contact',{content_name:PAGE})}catch(e){}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 try{fbq('track','ViewContent',{content_name:PAGE,currency:'VND'})}catch(e){}
 
